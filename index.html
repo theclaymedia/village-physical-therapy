@@ -4,10 +4,10 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Village Physical Therapy – Holly Springs NC</title>
-  <!-- Google Fonts -->
+  <!-- Google Fonts: Cinzel for headings, Inter for body -->
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Inter:opsz,wght@14..32,400;14..32,500;14..32,600;14..32,700&display=swap" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@400;600;700;900&family=Inter:opsz,wght@14..32,400;14..32,500;14..32,600;14..32,700&display=swap" rel="stylesheet" />
   <!-- Font Awesome -->
   <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css" />
   <style>
@@ -57,19 +57,36 @@
       --transition: 0.25s ease;
     }
 
+    /* ----- TYPOGRAPHY: Cinzel for Headings, Inter for Body ----- */
+    h1, h2, h3, h4, h5, .logo, nav a, .section-label, .btn, .hero-badges span {
+      font-family: 'Cinzel', serif;
+    }
+
+    h1, h2, h3, h4, h5 {
+      font-weight: 700;
+      letter-spacing: -0.02em;
+    }
+
+    .btn, .section-label, nav a {
+      font-weight: 600;
+      letter-spacing: 0.02em;
+    }
+
+    p, li, blockquote, .form-control, .service-card p, .standard-item p, .testimonial-card blockquote, .footer-brand p, .footer-col ul li, .booking-form label, .hour-item .time {
+      font-family: 'Inter', sans-serif;
+    }
+
     /* ----- BUTTONS ----- */
     .btn {
       display: inline-block;
       background: var(--secondary);
       color: var(--white);
-      font-weight: 600;
       padding: 14px 34px;
       border-radius: 50px;
       border: none;
       font-size: 1rem;
       cursor: pointer;
       transition: background var(--transition), transform 0.15s;
-      letter-spacing: 0.3px;
     }
     .btn:hover {
       background: var(--secondary-light);
@@ -113,6 +130,10 @@
       display: flex;
       align-items: center;
       gap: 12px;
+      font-size: 1.4rem;
+      font-weight: 700;
+      color: var(--primary);
+      letter-spacing: -0.5px;
     }
     .logo-img {
       height: 120px;
@@ -124,13 +145,15 @@
       display: flex;
       align-items: center;
       gap: 28px;
-      font-weight: 500;
       font-size: 0.95rem;
     }
     nav a {
       color: var(--text-dark);
       transition: color var(--transition);
       position: relative;
+      text-transform: uppercase;
+      font-size: 0.85rem;
+      letter-spacing: 0.05em;
     }
     nav a::after {
       content: '';
@@ -203,7 +226,7 @@
     }
     .hero-content h1 {
       font-size: 4.2rem;
-      font-weight: 700;
+      font-weight: 200;
       line-height: 1.1;
       color: var(--white);
       margin-bottom: 20px;
@@ -235,6 +258,8 @@
       gap: 8px;
       font-size: 1rem;
       color: rgba(255, 255, 255, 0.85);
+      font-weight: 400;
+      letter-spacing: 0.03em;
     }
     .hero-badges i {
       color: var(--accent);
@@ -247,10 +272,10 @@
     }
     .section-label {
       display: inline-block;
-      font-size: 0.8rem;
+      font-size: 0.75rem;
       font-weight: 600;
       text-transform: uppercase;
-      letter-spacing: 1.5px;
+      letter-spacing: 0.15em;
       color: var(--secondary);
       background: rgba(46, 125, 94, 0.10);
       padding: 4px 16px;
@@ -329,9 +354,10 @@
     }
     .standard-item h4 {
       font-size: 1.1rem;
-      font-weight: 600;
+      font-weight: 700;
       color: var(--primary);
       margin-bottom: 6px;
+      letter-spacing: 0.02em;
     }
     .standard-item p {
       font-size: 0.95rem;
@@ -364,9 +390,10 @@
     }
     .service-card h4 {
       font-size: 1.3rem;
-      font-weight: 600;
+      font-weight: 700;
       color: var(--primary);
       margin-bottom: 10px;
+      letter-spacing: 0.02em;
     }
     .service-card p {
       font-size: 1rem;
@@ -412,13 +439,14 @@
       display: flex;
       align-items: center;
       gap: 8px;
+      font-family: 'Inter', sans-serif;
     }
     .testimonial-card .author i {
       color: var(--accent);
       font-size: 0.9rem;
     }
 
-    /* ----- HOURS SECTION (NEW) ----- */
+    /* ----- HOURS SECTION ----- */
     .hours-grid {
       display: grid;
       grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
@@ -440,10 +468,12 @@
       transform: translateY(-4px);
     }
     .hour-item .day {
-      font-weight: 600;
+      font-weight: 700;
       color: var(--primary);
       font-size: 1.1rem;
       margin-bottom: 4px;
+      font-family: 'Cinzel', serif;
+      letter-spacing: 0.03em;
     }
     .hour-item .time {
       color: var(--text-muted);
@@ -482,13 +512,14 @@
       font-weight: 600;
       font-size: 0.9rem;
       color: var(--text-dark);
+      font-family: 'Inter', sans-serif;
     }
     .form-control {
       width: 100%;
       padding: 14px 18px;
       border: 1px solid #e2e8f0;
       border-radius: 8px;
-      font-family: inherit;
+      font-family: 'Inter', sans-serif;
       font-size: 1rem;
       transition: border-color 0.2s, box-shadow 0.2s;
       background: var(--white);
@@ -567,15 +598,18 @@
     }
     .footer-col h5 {
       color: var(--white);
-      font-weight: 600;
+      font-weight: 700;
       font-size: 1rem;
       margin-bottom: 14px;
+      font-family: 'Cinzel', serif;
+      letter-spacing: 0.05em;
     }
     .footer-col ul {
       list-style: none;
     }
     .footer-col ul li {
       margin-bottom: 8px;
+      font-family: 'Inter', sans-serif;
     }
     .footer-col ul li a {
       opacity: 0.8;
@@ -798,7 +832,6 @@
           <a href="#booking" class="btn" style="margin-top:8px;">Get Started</a>
         </div>
         <div class="about-image">
-          <!-- Placeholder image – replace with actual clinic photo -->
           <img src="https://images.unsplash.com/photo-1582750433449-648ed127bb54?w=600&h=450&fit=crop&crop=center&auto=format" alt="Physical therapy session" />
         </div>
       </div>
@@ -915,7 +948,7 @@
     </div>
   </section>
 
-  <!-- ===== HOURS SECTION (NEW) ===== -->
+  <!-- ===== HOURS ===== -->
   <section id="hours" style="background: var(--light-bg);">
     <div class="container">
       <div class="text-center">
@@ -945,7 +978,7 @@
           <div class="time">7:00 – 5:30</div>
         </div>
         <div class="hour-item" style="background: var(--primary); color: var(--white);">
-          <div class="day" style="color: var(--white);">Saturday – Sunday</div>
+          <div class="day" style="color: var(--white);">Sat – Sun</div>
           <div class="time" style="color: rgba(255,255,255,0.8);">Closed</div>
         </div>
       </div>
