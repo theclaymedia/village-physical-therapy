@@ -1,0 +1,858 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Village Physical Therapy – Holly Springs NC</title>
+  <!-- Google Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:opsz,wght@14..32,400;14..32,500;14..32,600;14..32,700&display=swap" rel="stylesheet" />
+  <!-- Font Awesome -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css" />
+  <style>
+    /* ----- RESET & BASE ----- */
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    body {
+      font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+      background: #f8fafc;
+      color: #1e293b;
+      line-height: 1.6;
+    }
+
+    a {
+      text-decoration: none;
+      color: inherit;
+    }
+
+    img {
+      max-width: 100%;
+      display: block;
+    }
+
+    .container {
+      max-width: 1200px;
+      margin: 0 auto;
+      padding: 0 24px;
+    }
+
+    /* ----- COLOR VARIABLES ----- */
+    :root {
+      --primary: #0b3b5c;
+      --primary-light: #1a5276;
+      --secondary: #2e7d5e;
+      --secondary-light: #3d9970;
+      --accent: #e67e22;
+      --light-bg: #f1f5f9;
+      --white: #ffffff;
+      --text-dark: #0f172a;
+      --text-muted: #475569;
+      --shadow: 0 4px 20px rgba(0, 0, 0, 0.06);
+      --radius: 12px;
+      --transition: 0.25s ease;
+    }
+
+    /* ----- BUTTONS ----- */
+    .btn {
+      display: inline-block;
+      background: var(--secondary);
+      color: var(--white);
+      font-weight: 600;
+      padding: 14px 34px;
+      border-radius: 50px;
+      border: none;
+      font-size: 1rem;
+      cursor: pointer;
+      transition: background var(--transition), transform 0.15s;
+      letter-spacing: 0.3px;
+    }
+    .btn:hover {
+      background: var(--secondary-light);
+      transform: translateY(-3px);
+      box-shadow: 0 10px 20px -8px rgba(0,0,0,0.2);
+    }
+    .btn-outline {
+      background: transparent;
+      border: 2px solid var(--white);
+      color: var(--white);
+    }
+    .btn-outline:hover {
+      background: var(--white);
+      color: var(--primary);
+      transform: translateY(-3px);
+    }
+    .btn-large {
+      padding: 18px 48px;
+      font-size: 1.2rem;
+    }
+
+    /* ----- HEADER / NAVIGATION ----- */
+    header {
+      background: var(--white);
+      box-shadow: 0 2px 12px rgba(0, 0, 0, 0.04);
+      padding: 12px 0;
+      position: sticky;
+      top: 0;
+      z-index: 100;
+    }
+
+    .header-inner {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 16px;
+    }
+
+    .logo {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+    .logo-img {
+      height: 80px;
+      width: auto;
+      display: block;
+    }
+
+    nav {
+      display: flex;
+      align-items: center;
+      gap: 28px;
+      font-weight: 500;
+      font-size: 0.95rem;
+    }
+    nav a {
+      color: var(--text-dark);
+      transition: color var(--transition);
+      position: relative;
+    }
+    nav a::after {
+      content: '';
+      position: absolute;
+      bottom: -4px;
+      left: 0;
+      width: 0;
+      height: 2px;
+      background: var(--secondary);
+      transition: width var(--transition);
+    }
+    nav a:hover {
+      color: var(--primary);
+    }
+    nav a:hover::after {
+      width: 100%;
+    }
+    .nav-cta {
+      background: var(--secondary);
+      color: var(--white) !important;
+      padding: 8px 24px;
+      border-radius: 50px;
+      font-weight: 600;
+      transition: background var(--transition);
+    }
+    .nav-cta:hover {
+      background: var(--secondary-light) !important;
+    }
+    .nav-cta::after {
+      display: none !important;
+    }
+
+    /* mobile hamburger */
+    .hamburger {
+      display: none;
+      flex-direction: column;
+      gap: 5px;
+      background: none;
+      border: none;
+      cursor: pointer;
+      padding: 4px;
+    }
+    .hamburger span {
+      width: 26px;
+      height: 3px;
+      background: var(--primary);
+      border-radius: 4px;
+      transition: 0.3s;
+    }
+
+    /* ----- HERO SECTION ----- */
+    .hero {
+      background: linear-gradient(rgba(11, 59, 92, 0.70), rgba(11, 59, 92, 0.85)), url('assets/2026-Village-PT-Team-Photo.jpg');
+      background-size: cover;
+      background-position: center center;
+      padding: 120px 0;
+      min-height: 90vh;
+      display: flex;
+      align-items: center;
+      position: relative;
+      overflow: hidden;
+    }
+    .hero-grid {
+      display: grid;
+      grid-template-columns: 1fr;
+      text-align: center;
+      gap: 0;
+      align-items: center;
+      position: relative;
+      z-index: 1;
+    }
+    .hero-content h1 {
+      font-size: 4.2rem;
+      font-weight: 700;
+      line-height: 1.1;
+      color: var(--white);
+      margin-bottom: 20px;
+      letter-spacing: -1.5px;
+    }
+    .hero-content h1 i {
+      color: var(--accent);
+      font-style: normal;
+    }
+    .hero-content p {
+      font-size: 1.4rem;
+      color: rgba(255, 255, 255, 0.9);
+      margin-bottom: 32px;
+      max-width: 700px;
+      margin-left: auto;
+      margin-right: auto;
+      line-height: 1.7;
+    }
+    .hero-badges {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 16px 32px;
+      margin-top: 12px;
+    }
+    .hero-badges span {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      font-size: 1rem;
+      color: rgba(255, 255, 255, 0.85);
+    }
+    .hero-badges i {
+      color: var(--accent);
+      font-size: 1.1rem;
+    }
+
+    /* ----- SECTION COMMON ----- */
+    section {
+      padding: 80px 0;
+    }
+    .section-label {
+      display: inline-block;
+      font-size: 0.8rem;
+      font-weight: 600;
+      text-transform: uppercase;
+      letter-spacing: 1.5px;
+      color: var(--secondary);
+      background: rgba(46, 125, 94, 0.10);
+      padding: 4px 16px;
+      border-radius: 50px;
+      margin-bottom: 12px;
+    }
+    .section-title {
+      font-size: 2.6rem;
+      font-weight: 700;
+      letter-spacing: -0.5px;
+      color: var(--primary);
+      margin-bottom: 14px;
+    }
+    .section-sub {
+      font-size: 1.15rem;
+      color: var(--text-muted);
+      max-width: 640px;
+      line-height: 1.7;
+    }
+    .text-center {
+      text-align: center;
+    }
+    .mx-auto {
+      margin-left: auto;
+      margin-right: auto;
+    }
+
+    /* ----- ABOUT / STANDARD ----- */
+    .about-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 50px;
+      align-items: center;
+      margin-top: 20px;
+    }
+    .about-text p {
+      margin-bottom: 16px;
+      color: var(--text-dark);
+      line-height: 1.8;
+    }
+    .about-text .highlight {
+      color: var(--secondary);
+      font-weight: 600;
+    }
+    .about-image img {
+      border-radius: var(--radius);
+      box-shadow: var(--shadow);
+      width: 100%;
+      height: auto;
+      aspect-ratio: 4/3;
+      object-fit: cover;
+    }
+
+    .standard-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+      gap: 30px;
+      margin-top: 36px;
+    }
+    .standard-item {
+      background: var(--white);
+      padding: 30px 20px;
+      border-radius: var(--radius);
+      box-shadow: var(--shadow);
+      text-align: center;
+      transition: transform var(--transition), box-shadow var(--transition);
+    }
+    .standard-item:hover {
+      transform: translateY(-6px);
+      box-shadow: 0 12px 30px rgba(0, 0, 0, 0.08);
+    }
+    .standard-item i {
+      font-size: 2.4rem;
+      color: var(--secondary);
+      margin-bottom: 14px;
+    }
+    .standard-item h4 {
+      font-size: 1.1rem;
+      font-weight: 600;
+      color: var(--primary);
+      margin-bottom: 6px;
+    }
+    .standard-item p {
+      font-size: 0.95rem;
+      color: var(--text-muted);
+    }
+
+    /* ----- SERVICES (UPDATED) ----- */
+    .services-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+      gap: 32px;
+      margin-top: 40px;
+    }
+    .service-card {
+      background: var(--white);
+      padding: 40px 32px;
+      border-radius: var(--radius);
+      box-shadow: var(--shadow);
+      /* border-left: 4px solid var(--secondary);  REMOVED as requested */
+      transition: transform var(--transition), box-shadow var(--transition);
+      text-align: center;
+    }
+    .service-card:hover {
+      transform: translateY(-6px);
+      box-shadow: 0 16px 40px rgba(0, 0, 0, 0.08);
+    }
+    .service-card i {
+      font-size: 2.8rem;
+      color: var(--secondary);
+      margin-bottom: 18px;
+    }
+    .service-card h4 {
+      font-size: 1.3rem;
+      font-weight: 600;
+      color: var(--primary);
+      margin-bottom: 10px;
+    }
+    .service-card p {
+      font-size: 1rem;
+      color: var(--text-muted);
+      line-height: 1.6;
+    }
+
+    /* ----- TESTIMONIALS ----- */
+    .testimonial-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+      gap: 30px;
+      margin-top: 36px;
+    }
+    .testimonial-card {
+      background: var(--white);
+      padding: 30px 26px;
+      border-radius: var(--radius);
+      box-shadow: var(--shadow);
+      position: relative;
+    }
+    .testimonial-card::before {
+      content: '\201C';
+      font-size: 3.6rem;
+      color: var(--secondary);
+      opacity: 0.2;
+      position: absolute;
+      top: 10px;
+      left: 18px;
+      line-height: 1;
+    }
+    .testimonial-card blockquote {
+      font-size: 1rem;
+      line-height: 1.7;
+      color: var(--text-dark);
+      margin-bottom: 14px;
+      font-style: italic;
+      padding-left: 8px;
+    }
+    .testimonial-card .author {
+      font-weight: 600;
+      color: var(--primary);
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+    .testimonial-card .author i {
+      color: var(--accent);
+      font-size: 0.9rem;
+    }
+
+    /* ----- CTA / APPOINTMENT (UPDATED) ----- */
+    .cta-section {
+      background: linear-gradient(rgba(11, 59, 92, 0.80), rgba(11, 59, 92, 0.90)), url('assets/cta-background.jpg');
+      background-size: cover;
+      background-position: center center;
+      color: var(--white);
+      padding: 120px 0;
+      text-align: center;
+    }
+    .cta-section h2 {
+      font-size: 3.2rem;
+      font-weight: 700;
+      margin-bottom: 18px;
+      letter-spacing: -1px;
+    }
+    .cta-section p {
+      font-size: 1.2rem;
+      opacity: 0.9;
+      max-width: 650px;
+      margin: 0 auto 36px;
+      line-height: 1.7;
+    }
+    .cta-section .btn-group {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 20px;
+    }
+
+    /* ----- FOOTER ----- */
+    footer {
+      background: #0f172a;
+      color: #cbd5e1;
+      padding: 48px 0 28px;
+    }
+    .footer-grid {
+      display: grid;
+      grid-template-columns: 2fr 1fr 1fr;
+      gap: 40px;
+      margin-bottom: 32px;
+    }
+    .footer-brand .logo {
+      color: var(--white);
+      font-size: 1.3rem;
+    }
+    .footer-brand .logo i {
+      color: var(--secondary-light);
+    }
+    .footer-brand p {
+      margin-top: 12px;
+      font-size: 0.95rem;
+      opacity: 0.8;
+      max-width: 320px;
+    }
+    .footer-col h5 {
+      color: var(--white);
+      font-weight: 600;
+      font-size: 1rem;
+      margin-bottom: 14px;
+    }
+    .footer-col ul {
+      list-style: none;
+    }
+    .footer-col ul li {
+      margin-bottom: 8px;
+    }
+    .footer-col ul li a {
+      opacity: 0.8;
+      transition: opacity var(--transition);
+    }
+    .footer-col ul li a:hover {
+      opacity: 1;
+      color: var(--white);
+    }
+    .footer-bottom {
+      border-top: 1px solid rgba(255, 255, 255, 0.06);
+      padding-top: 20px;
+      display: flex;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 12px;
+      font-size: 0.9rem;
+      opacity: 0.7;
+    }
+
+    /* ----- RESPONSIVE ----- */
+    @media (max-width: 992px) {
+      .hero {
+        padding: 100px 0;
+        min-height: 70vh;
+      }
+      .hero-content h1 {
+        font-size: 3.5rem;
+      }
+      .about-grid {
+        grid-template-columns: 1fr;
+      }
+      .footer-grid {
+        grid-template-columns: 1fr 1fr;
+      }
+      .cta-section {
+        padding: 80px 0;
+      }
+      .cta-section h2 {
+        font-size: 2.6rem;
+      }
+    }
+
+    @media (max-width: 768px) {
+      .hamburger {
+        display: flex;
+      }
+      nav {
+        display: none;
+        flex-direction: column;
+        width: 100%;
+        background: var(--white);
+        padding: 20px 0;
+        gap: 16px;
+        border-top: 1px solid #e9edf2;
+        margin-top: 12px;
+      }
+      nav.open {
+        display: flex;
+      }
+      .nav-cta {
+        align-self: flex-start;
+      }
+      .hero {
+        padding: 80px 0;
+        min-height: 60vh;
+      }
+      .hero-content h1 {
+        font-size: 2.8rem;
+      }
+      .hero-content p {
+        font-size: 1.1rem;
+      }
+      .section-title {
+        font-size: 2.2rem;
+      }
+      .footer-grid {
+        grid-template-columns: 1fr;
+        gap: 28px;
+      }
+      .footer-bottom {
+        flex-direction: column;
+        align-items: center;
+        text-align: center;
+      }
+      .logo-img {
+        height: 50px;
+      }
+      .cta-section h2 {
+        font-size: 2.2rem;
+      }
+      .cta-section p {
+        font-size: 1rem;
+      }
+    }
+
+    @media (max-width: 480px) {
+      .hero-content h1 {
+        font-size: 2.2rem;
+      }
+      .btn {
+        padding: 12px 28px;
+        font-size: 0.9rem;
+      }
+      .btn-large {
+        padding: 14px 32px;
+        font-size: 1rem;
+      }
+      .hero-badges {
+        flex-direction: column;
+        align-items: center;
+        gap: 8px;
+      }
+      .services-grid {
+        grid-template-columns: 1fr;
+      }
+      .service-card {
+        padding: 30px 24px;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- ===== HEADER ===== -->
+  <header>
+    <div class="container header-inner">
+      <div class="logo">
+        <img src="assets/VPT_logo.png" alt="Village Physical Therapy Logo" class="logo-img">
+      </div>
+      <button class="hamburger" id="hamburger" aria-label="Toggle navigation">
+        <span></span><span></span><span></span>
+      </button>
+      <nav id="nav">
+        <a href="#about">About</a>
+        <a href="#services">Services</a>
+        <a href="#testimonials">Testimonials</a>
+        <a href="#contact" class="nav-cta">Book Now</a>
+      </nav>
+    </div>
+  </header>
+
+  <!-- ===== HERO ===== -->
+  <section class="hero">
+    <div class="container hero-grid">
+      <div class="hero-content">
+        <h1>Welcome to <i>Village</i> Physical Therapy</h1>
+        <p>
+          Established in 2009, we provide comprehensive rehabilitation and empower patients
+          to return to their active lifestyle and sport. Nestled in the heart of Holly Springs.
+        </p>
+        <div class="hero-badges">
+          <span><i class="fas fa-star"></i> Top Practice in Holly Springs</span>
+          <span><i class="fas fa-clock"></i> Early morning &amp; evening slots</span>
+          <span><i class="fas fa-user-md"></i> Licensed PTs, one-on-one care</span>
+        </div>
+        <div style="margin-top:36px;">
+          <a href="#contact" class="btn">Schedule an Appointment</a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== ABOUT + STANDARD ===== -->
+  <section id="about">
+    <div class="container">
+      <div class="about-grid">
+        <div class="about-text">
+          <span class="section-label">About Us</span>
+          <h2 class="section-title">Care that puts <br />you first.</h2>
+          <p>
+            We provide a <span class="highlight">warm and welcoming environment</span>
+            where licensed physical therapists prioritize one-on-one sessions and
+            craft individualized treatment plans tailored to each patient's unique needs.
+          </p>
+          <p>
+            From neck and back pain, post-operative care, and sports injuries to
+            pelvic floor concerns, vertigo, and Parkinson's Disease (LSVT BIG-certified),
+            we offer specialized care and cutting-edge therapies like dry needling,
+            cupping, and spinal adjustments.
+          </p>
+          <p><strong>Now offering massage therapy!</strong></p>
+          <a href="#contact" class="btn" style="margin-top:8px;">Get Started</a>
+        </div>
+        <div class="about-image">
+          <!-- Placeholder image – replace with actual clinic photo -->
+          <img src="https://images.unsplash.com/photo-1582750433449-648ed127bb54?w=600&h=450&fit=crop&crop=center&auto=format" alt="Physical therapy session" />
+        </div>
+      </div>
+
+      <!-- Standard -->
+      <div style="margin-top:60px;">
+        <div class="text-center">
+          <span class="section-label">The Village Standard</span>
+          <h2 class="section-title">Expert care, comfortable atmosphere</h2>
+        </div>
+        <div class="standard-grid">
+          <div class="standard-item">
+            <i class="fas fa-user-check"></i>
+            <h4>Individualized Care</h4>
+            <p>with a licensed Physical Therapist</p>
+          </div>
+          <div class="standard-item">
+            <i class="fas fa-calendar-alt"></i>
+            <h4>Flexible Scheduling</h4>
+            <p>Early morning &amp; evening appointments</p>
+          </div>
+          <div class="standard-item">
+            <i class="fas fa-heart"></i>
+            <h4>Compassionate Environment</h4>
+            <p>Warm, welcoming, and supportive</p>
+          </div>
+          <div class="standard-item">
+            <i class="fas fa-hand-holding-heart"></i>
+            <h4>Cutting-Edge Therapies</h4>
+            <p>Dry needling, cupping, spinal adjustments</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== SERVICES (UPDATED) ===== -->
+  <section id="services" style="background:var(--light-bg);">
+    <div class="container">
+      <div class="text-center">
+        <span class="section-label">What We Treat</span>
+        <h2 class="section-title">Specialized care for every stage of recovery</h2>
+        <p class="section-sub mx-auto">From sports injuries to chronic conditions, we're here to help you move better and feel stronger.</p>
+      </div>
+      <div class="services-grid">
+        <div class="service-card">
+          <i class="fas fa-spine"></i>
+          <h4>Neck &amp; Back Pain</h4>
+          <p>Comprehensive relief for acute and chronic spinal issues.</p>
+        </div>
+        <div class="service-card">
+          <i class="fas fa-bone"></i>
+          <h4>Post-Operative Care</h4>
+          <p>Guided rehabilitation after surgery to restore function.</p>
+        </div>
+        <div class="service-card">
+          <i class="fas fa-running"></i>
+          <h4>Sports Injuries</h4>
+          <p>Return to sport stronger with sport-specific rehab.</p>
+        </div>
+        <div class="service-card">
+          <i class="fas fa-female"></i>
+          <h4>Pelvic Floor</h4>
+          <p>Specialized care for pelvic health concerns.</p>
+        </div>
+        <div class="service-card">
+          <i class="fas fa-head-side-virus"></i>
+          <h4>Vertigo &amp; Balance</h4>
+          <p>Vestibular therapy to reduce dizziness and improve stability.</p>
+        </div>
+        <div class="service-card">
+          <i class="fas fa-brain"></i>
+          <h4>Parkinson's Disease</h4>
+          <p>LSVT BIG-certified therapy for movement and quality of life.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== TESTIMONIALS ===== -->
+  <section id="testimonials">
+    <div class="container">
+      <div class="text-center">
+        <span class="section-label">Testimonials</span>
+        <h2 class="section-title">What our patients say</h2>
+        <p class="section-sub mx-auto">Real stories from real people who found their path back to an active life.</p>
+      </div>
+      <div class="testimonial-grid">
+        <div class="testimonial-card">
+          <blockquote>
+            Dr. Sarah Ferguson is the best of the best. She helped rehab my shoulder
+            after 1 failed attempt with a different physical therapist. I was worried
+            I was going to need surgery, and Sarah was the solution.
+          </blockquote>
+          <div class="author"><i class="fas fa-user-circle"></i> – Shoulder patient</div>
+        </div>
+        <div class="testimonial-card">
+          <blockquote>
+            I have been to Village PT for several different problems over the years.
+            I would not go anywhere else. The staff are all knowledgeable and
+            professional. They make therapy something to look forward to.
+          </blockquote>
+          <div class="author"><i class="fas fa-user-circle"></i> – Long-term patient</div>
+        </div>
+        <div class="testimonial-card">
+          <blockquote>
+            I came to Village PT after a back fracture. Aaron worked with me starting
+            at my ability level and steadily increasing difficulty. Over time I saw
+            gains that I wasn't sure would return.
+          </blockquote>
+          <div class="author"><i class="fas fa-user-circle"></i> – Back injury recovery</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== CTA (UPDATED) ===== -->
+  <section class="cta-section" id="contact">
+    <div class="container">
+      <h2>Ready to feel better?</h2>
+      <p>
+        Schedule your appointment today and experience the Village difference –
+        personalized, one-on-one care in a welcoming environment.
+      </p>
+      <div class="btn-group">
+        <a href="#" class="btn btn-outline btn-large" style="border-color:var(--white);">Call (919) 555‑1234</a>
+        <a href="#" class="btn btn-large" style="background:var(--white);color:var(--primary);">Book Online</a>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== FOOTER ===== -->
+  <footer>
+    <div class="container">
+      <div class="footer-grid">
+        <div class="footer-brand">
+          <div class="logo">
+            <img src="assets/VPT_logo.png" alt="Village Physical Therapy Logo" style="height: 60px; width: auto; filter: brightness(0) invert(1);">
+          </div>
+          <p>
+            Established in 2009, we are dedicated to comprehensive rehabilitation
+            and empowering patients to return to their active lifestyle and sport.
+          </p>
+        </div>
+        <div class="footer-col">
+          <h5>Quick Links</h5>
+          <ul>
+            <li><a href="#about">About</a></li>
+            <li><a href="#services">Services</a></li>
+            <li><a href="#testimonials">Testimonials</a></li>
+            <li><a href="#contact">Contact</a></li>
+          </ul>
+        </div>
+        <div class="footer-col">
+          <h5>Contact</h5>
+          <ul>
+            <li><i class="fas fa-phone" style="width:20px;"></i> (919) 555‑1234</li>
+            <li><i class="fas fa-envelope" style="width:20px;"></i> info@villageptnc.com</li>
+            <li><i class="fas fa-map-marker-alt" style="width:20px;"></i> Holly Springs, NC</li>
+          </ul>
+        </div>
+      </div>
+      <div class="footer-bottom">
+        <span>&copy; 2026 Village Physical Therapy. All rights reserved.</span>
+        <span>Designed with <i class="fas fa-heart" style="color:#e67e22;font-size:0.8rem;"></i> for our community</span>
+      </div>
+    </div>
+  </footer>
+
+  <!-- ===== HAMBURGER TOGGLE ===== -->
+  <script>
+    const hamburger = document.getElementById('hamburger');
+    const nav = document.getElementById('nav');
+    hamburger.addEventListener('click', () => {
+      nav.classList.toggle('open');
+    });
+    // Close nav on link click (mobile)
+    nav.querySelectorAll('a').forEach(link => {
+      link.addEventListener('click', () => {
+        nav.classList.remove('open');
+      });
+    });
+  </script>
+</body>
+</html>
