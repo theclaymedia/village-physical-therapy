@@ -1,0 +1,931 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Careers – Village Physical Therapy</title>
+  <!-- Google Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@400;600;700;900&family=Inter:opsz,wght@14..32,400;14..32,500;14..32,600;14..32,700&display=swap" rel="stylesheet" />
+  <!-- Font Awesome -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css" />
+  <style>
+    /* ----- GLOBAL SMOOTH SCROLL ----- */
+    html {
+      scroll-behavior: smooth;
+    }
+
+    /* ----- RESET & BASE ----- */
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    body {
+      font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+      background: #f8fafc;
+      color: #1e293b;
+      line-height: 1.6;
+    }
+
+    a {
+      text-decoration: none;
+      color: inherit;
+    }
+
+    img {
+      max-width: 100%;
+      display: block;
+    }
+
+    .container {
+      max-width: 1200px;
+      margin: 0 auto;
+      padding: 0 24px;
+    }
+
+    /* ----- COLOR VARIABLES ----- */
+    :root {
+      --primary: #0b3b5c;
+      --primary-light: #1a5276;
+      --secondary: #2e7d5e;
+      --secondary-light: #3d9970;
+      --accent: #e67e22;
+      --light-bg: #f1f5f9;
+      --white: #ffffff;
+      --text-dark: #0f172a;
+      --text-muted: #475569;
+      --shadow: 0 4px 20px rgba(0, 0, 0, 0.06);
+      --radius: 12px;
+      --transition: 0.25s ease;
+    }
+
+    /* ----- TYPOGRAPHY ----- */
+    h1, h2, h3, h4, h5, .logo, nav a, .section-label, .btn, .hero-badges span {
+      font-family: 'Cinzel', serif;
+    }
+    h1, h2, h3, h4, h5 {
+      font-weight: 700;
+      letter-spacing: -0.02em;
+    }
+    .btn, .section-label, nav a {
+      font-weight: 600;
+      letter-spacing: 0.02em;
+    }
+    p, li, blockquote, .form-control, .service-card p, .standard-item p, .testimonial-card blockquote, .footer-brand p, .footer-col ul li, .booking-form label, .hour-item .time {
+      font-family: 'Inter', sans-serif;
+    }
+
+    /* ----- BUTTONS ----- */
+    .btn {
+      display: inline-block;
+      background: var(--secondary);
+      color: var(--white);
+      padding: 14px 34px;
+      border-radius: 50px;
+      border: none;
+      font-size: 1rem;
+      cursor: pointer;
+      transition: background var(--transition), transform 0.15s;
+    }
+    .btn:hover {
+      background: var(--secondary-light);
+      transform: translateY(-3px);
+      box-shadow: 0 10px 20px -8px rgba(0,0,0,0.2);
+    }
+    .btn-outline {
+      background: transparent;
+      border: 2px solid var(--white);
+      color: var(--white);
+    }
+    .btn-outline:hover {
+      background: var(--white);
+      color: var(--primary);
+      transform: translateY(-3px);
+    }
+    .btn-large {
+      padding: 18px 48px;
+      font-size: 1.2rem;
+    }
+    .btn-sm {
+      padding: 8px 20px;
+      font-size: 0.85rem;
+      border-radius: 50px;
+      background: var(--secondary);
+      color: var(--white);
+      border: none;
+      cursor: pointer;
+      transition: background var(--transition);
+      font-family: 'Cinzel', serif;
+      font-weight: 600;
+      letter-spacing: 0.02em;
+      display: inline-block;
+    }
+    .btn-sm:hover {
+      background: var(--secondary-light);
+    }
+
+    /* ----- HEADER / NAVIGATION ----- */
+    header {
+      background: var(--white);
+      box-shadow: 0 2px 12px rgba(0, 0, 0, 0.04);
+      padding: 12px 0;
+      position: sticky;
+      top: 0;
+      z-index: 100;
+    }
+    .header-inner {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 16px;
+    }
+    .logo {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      font-size: 1.4rem;
+      font-weight: 700;
+      color: var(--primary);
+      letter-spacing: -0.5px;
+    }
+    .logo-img {
+      height: 120px;
+      width: auto;
+      display: block;
+    }
+    nav {
+      display: flex;
+      align-items: center;
+      gap: 28px;
+      font-size: 0.95rem;
+    }
+    nav a {
+      color: var(--text-dark);
+      transition: color var(--transition);
+      position: relative;
+      text-transform: uppercase;
+      font-size: 0.85rem;
+      letter-spacing: 0.05em;
+    }
+    nav a::after {
+      content: '';
+      position: absolute;
+      bottom: -4px;
+      left: 0;
+      width: 0;
+      height: 2px;
+      background: var(--secondary);
+      transition: width var(--transition);
+    }
+    nav a:hover {
+      color: var(--primary);
+    }
+    nav a:hover::after {
+      width: 100%;
+    }
+    nav a.active {
+      color: var(--primary);
+    }
+    nav a.active::after {
+      width: 100%;
+    }
+    .nav-cta {
+      background: var(--secondary);
+      color: var(--white) !important;
+      padding: 8px 24px;
+      border-radius: 50px;
+      font-weight: 600;
+      transition: background var(--transition);
+    }
+    .nav-cta:hover {
+      background: var(--secondary-light) !important;
+    }
+    .nav-cta::after {
+      display: none !important;
+    }
+
+    /* Dropdown */
+    .dropdown {
+      position: relative;
+    }
+    .dropdown > a {
+      display: flex;
+      align-items: center;
+      gap: 4px;
+    }
+    .dropdown > a i {
+      font-size: 0.7rem;
+      transition: transform var(--transition);
+    }
+    .dropdown:hover > a i {
+      transform: rotate(180deg);
+    }
+    .dropdown-menu {
+      position: absolute;
+      top: 100%;
+      left: 0;
+      background: var(--white);
+      min-width: 220px;
+      box-shadow: 0 12px 40px rgba(0,0,0,0.10);
+      border-radius: var(--radius);
+      padding: 12px 0;
+      opacity: 0;
+      visibility: hidden;
+      transform: translateY(8px);
+      transition: opacity var(--transition), transform var(--transition), visibility 0.2s;
+      z-index: 10;
+      list-style: none;
+    }
+    .dropdown:hover .dropdown-menu {
+      opacity: 1;
+      visibility: visible;
+      transform: translateY(0);
+    }
+    .dropdown-menu li a {
+      display: block;
+      padding: 8px 24px;
+      font-family: 'Inter', sans-serif;
+      text-transform: none;
+      font-size: 0.9rem;
+      font-weight: 500;
+      color: var(--text-dark);
+      letter-spacing: 0;
+      transition: background 0.15s, color 0.15s;
+    }
+    .dropdown-menu li a:hover {
+      background: var(--light-bg);
+      color: var(--primary);
+    }
+    .dropdown-menu li a::after {
+      display: none;
+    }
+
+    .hamburger {
+      display: none;
+      flex-direction: column;
+      gap: 5px;
+      background: none;
+      border: none;
+      cursor: pointer;
+      padding: 4px;
+    }
+    .hamburger span {
+      width: 26px;
+      height: 3px;
+      background: var(--primary);
+      border-radius: 4px;
+      transition: 0.3s;
+    }
+
+    /* ----- SECTIONS COMMON ----- */
+    section {
+      padding: 80px 0;
+    }
+    .section-label {
+      display: inline-block;
+      font-size: 0.75rem;
+      font-weight: 600;
+      text-transform: uppercase;
+      letter-spacing: 0.15em;
+      color: var(--secondary);
+      background: rgba(46, 125, 94, 0.10);
+      padding: 4px 16px;
+      border-radius: 50px;
+      margin-bottom: 12px;
+    }
+    .section-title {
+      font-size: 2.6rem;
+      font-weight: 700;
+      letter-spacing: -0.5px;
+      color: var(--primary);
+      margin-bottom: 14px;
+    }
+    .section-sub {
+      font-size: 1.15rem;
+      color: var(--text-muted);
+      max-width: 640px;
+      line-height: 1.7;
+    }
+    .text-center {
+      text-align: center;
+    }
+    .mx-auto {
+      margin-left: auto;
+      margin-right: auto;
+    }
+
+    /* ----- HERO (careers) ----- */
+    .careers-hero {
+      background: linear-gradient(rgba(11, 59, 92, 0.75), rgba(11, 59, 92, 0.85)), url('assets/careers-hero.jpg');
+      background-size: cover;
+      background-position: center center;
+      padding: 120px 0;
+      min-height: 60vh;
+      display: flex;
+      align-items: center;
+      position: relative;
+      overflow: hidden;
+    }
+    .careers-hero .hero-grid {
+      display: grid;
+      grid-template-columns: 1fr;
+      text-align: center;
+      align-items: center;
+      position: relative;
+      z-index: 1;
+    }
+    .careers-hero h1 {
+      font-size: 4.2rem;
+      font-weight: 200;
+      line-height: 1.1;
+      color: var(--white);
+      margin-bottom: 20px;
+      letter-spacing: -1.5px;
+    }
+    .careers-hero h1 i {
+      color: var(--accent);
+      font-style: normal;
+    }
+    .careers-hero p {
+      font-size: 1.4rem;
+      color: rgba(255, 255, 255, 0.9);
+      margin-bottom: 32px;
+      max-width: 700px;
+      margin-left: auto;
+      margin-right: auto;
+      line-height: 1.7;
+    }
+
+    /* ----- ABOUT / STANDARD (reused) ----- */
+    .about-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 50px;
+      align-items: center;
+      margin-top: 20px;
+    }
+    .about-text p {
+      margin-bottom: 16px;
+      color: var(--text-dark);
+      line-height: 1.8;
+    }
+    .about-text .highlight {
+      color: var(--secondary);
+      font-weight: 600;
+    }
+    .about-image img {
+      border-radius: var(--radius);
+      box-shadow: var(--shadow);
+      width: 100%;
+      height: auto;
+      aspect-ratio: 4/3;
+      object-fit: cover;
+    }
+    .standard-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+      gap: 30px;
+      margin-top: 36px;
+    }
+    .standard-item {
+      background: var(--white);
+      padding: 30px 20px;
+      border-radius: var(--radius);
+      box-shadow: var(--shadow);
+      text-align: center;
+      transition: transform var(--transition), box-shadow var(--transition);
+    }
+    .standard-item:hover {
+      transform: translateY(-6px);
+      box-shadow: 0 12px 30px rgba(0, 0, 0, 0.08);
+    }
+    .standard-item i {
+      font-size: 2.4rem;
+      color: var(--secondary);
+      margin-bottom: 14px;
+    }
+    .standard-item h4 {
+      font-size: 1.1rem;
+      font-weight: 700;
+      color: var(--primary);
+      margin-bottom: 6px;
+      letter-spacing: 0.02em;
+    }
+    .standard-item p {
+      font-size: 0.95rem;
+      color: var(--text-muted);
+    }
+
+    /* ----- JOB OPENINGS (cards) ----- */
+    .jobs-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+      gap: 30px;
+      margin-top: 40px;
+    }
+    .job-card {
+      background: var(--white);
+      padding: 32px 28px;
+      border-radius: var(--radius);
+      box-shadow: var(--shadow);
+      text-align: center;
+      transition: transform var(--transition), box-shadow var(--transition);
+    }
+    .job-card:hover {
+      transform: translateY(-6px);
+      box-shadow: 0 16px 40px rgba(0, 0, 0, 0.08);
+    }
+    .job-card i {
+      font-size: 2.8rem;
+      color: var(--secondary);
+      margin-bottom: 16px;
+    }
+    .job-card h4 {
+      font-size: 1.3rem;
+      font-weight: 700;
+      color: var(--primary);
+      margin-bottom: 8px;
+      letter-spacing: 0.02em;
+    }
+    .job-card .job-type {
+      display: inline-block;
+      background: rgba(46, 125, 94, 0.12);
+      color: var(--secondary);
+      font-size: 0.75rem;
+      font-weight: 600;
+      padding: 4px 14px;
+      border-radius: 50px;
+      margin-bottom: 12px;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+    }
+    .job-card p {
+      font-size: 0.95rem;
+      color: var(--text-muted);
+      line-height: 1.6;
+      margin-bottom: 16px;
+    }
+
+    /* ----- CTA SECTION ----- */
+    .cta-section {
+      background: linear-gradient(rgba(11, 59, 92, 0.80), rgba(11, 59, 92, 0.90)), url('assets/cta-background.jpg');
+      background-size: cover;
+      background-position: center center;
+      color: var(--white);
+      padding: 80px 0;
+      text-align: center;
+    }
+    .cta-section h2 {
+      font-size: 3rem;
+      font-weight: 700;
+      margin-bottom: 18px;
+      letter-spacing: -1px;
+    }
+    .cta-section p {
+      font-size: 1.2rem;
+      opacity: 0.9;
+      max-width: 650px;
+      margin: 0 auto 36px;
+      line-height: 1.7;
+    }
+
+    /* ----- FOOTER ----- */
+    footer {
+      background: #0f172a;
+      color: #cbd5e1;
+      padding: 48px 0 28px;
+    }
+    .footer-grid {
+      display: grid;
+      grid-template-columns: 2fr 1fr 1fr;
+      gap: 40px;
+      margin-bottom: 32px;
+    }
+    .footer-brand .logo {
+      color: var(--white);
+      font-size: 1.3rem;
+    }
+    .footer-brand .logo i {
+      color: var(--secondary-light);
+    }
+    .footer-brand p {
+      margin-top: 12px;
+      font-size: 0.95rem;
+      opacity: 0.8;
+      max-width: 320px;
+    }
+    .footer-col h5 {
+      color: var(--white);
+      font-weight: 700;
+      font-size: 1rem;
+      margin-bottom: 14px;
+      font-family: 'Cinzel', serif;
+      letter-spacing: 0.05em;
+    }
+    .footer-col ul {
+      list-style: none;
+    }
+    .footer-col ul li {
+      margin-bottom: 8px;
+      font-family: 'Inter', sans-serif;
+    }
+    .footer-col ul li a {
+      opacity: 0.8;
+      transition: opacity var(--transition);
+    }
+    .footer-col ul li a:hover {
+      opacity: 1;
+      color: var(--white);
+    }
+    .footer-bottom {
+      border-top: 1px solid rgba(255, 255, 255, 0.06);
+      padding-top: 20px;
+      display: flex;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 12px;
+      font-size: 0.9rem;
+      opacity: 0.7;
+    }
+
+    /* ----- RESPONSIVE ----- */
+    @media (max-width: 992px) {
+      .careers-hero {
+        padding: 100px 0;
+        min-height: 50vh;
+      }
+      .careers-hero h1 {
+        font-size: 3.5rem;
+      }
+      .about-grid {
+        grid-template-columns: 1fr;
+      }
+      .footer-grid {
+        grid-template-columns: 1fr 1fr;
+      }
+      .cta-section {
+        padding: 80px 0;
+      }
+      .cta-section h2 {
+        font-size: 2.6rem;
+      }
+      .logo-img {
+        height: 90px;
+      }
+      .dropdown-menu {
+        position: static;
+        box-shadow: none;
+        padding: 8px 0 0 16px;
+        opacity: 1;
+        visibility: visible;
+        transform: none;
+        background: transparent;
+        display: none;
+      }
+      .dropdown.open .dropdown-menu {
+        display: block;
+      }
+      .dropdown > a i {
+        display: none;
+      }
+    }
+
+    @media (max-width: 768px) {
+      .hamburger {
+        display: flex;
+      }
+      nav {
+        display: none;
+        flex-direction: column;
+        width: 100%;
+        background: var(--white);
+        padding: 20px 0;
+        gap: 16px;
+        border-top: 1px solid #e9edf2;
+        margin-top: 12px;
+      }
+      nav.open {
+        display: flex;
+      }
+      .nav-cta {
+        align-self: flex-start;
+      }
+      .careers-hero {
+        padding: 80px 0;
+        min-height: 40vh;
+      }
+      .careers-hero h1 {
+        font-size: 2.8rem;
+      }
+      .careers-hero p {
+        font-size: 1.1rem;
+      }
+      .section-title {
+        font-size: 2.2rem;
+      }
+      .footer-grid {
+        grid-template-columns: 1fr;
+        gap: 28px;
+      }
+      .footer-bottom {
+        flex-direction: column;
+        align-items: center;
+        text-align: center;
+      }
+      .logo-img {
+        height: 70px;
+      }
+      .cta-section h2 {
+        font-size: 2.2rem;
+      }
+      .cta-section p {
+        font-size: 1rem;
+      }
+      .dropdown-menu {
+        padding-left: 12px;
+      }
+    }
+
+    @media (max-width: 480px) {
+      .careers-hero h1 {
+        font-size: 2.2rem;
+      }
+      .btn {
+        padding: 12px 28px;
+        font-size: 0.9rem;
+      }
+      .btn-large {
+        padding: 14px 32px;
+        font-size: 1rem;
+      }
+      .logo-img {
+        height: 60px;
+      }
+      .jobs-grid {
+        grid-template-columns: 1fr;
+      }
+      .job-card {
+        padding: 24px 20px;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- ===== HEADER ===== -->
+  <header>
+    <div class="container header-inner">
+      <div class="logo">
+        <img src="assets/VPT_logo.png" alt="Village Physical Therapy Logo" class="logo-img">
+      </div>
+      <button class="hamburger" id="hamburger" aria-label="Toggle navigation">
+        <span></span><span></span><span></span>
+      </button>
+      <nav id="nav">
+        <a href="index.html">About</a>
+        <!-- "What We Treat" dropdown -->
+        <div class="dropdown" id="conditionsDropdown">
+          <a href="index.html#conditions">
+            What We Treat <i class="fas fa-chevron-down"></i>
+          </a>
+          <ul class="dropdown-menu">
+            <li><a href="index.html#conditions">All Conditions</a></li>
+            <li><a href="index.html#condition-knee">Knee Pain</a></li>
+            <li><a href="index.html#condition-neck">Neck Pain</a></li>
+            <li><a href="index.html#condition-ankle">Ankle/Foot Pain</a></li>
+            <li><a href="index.html#condition-pelvic">Pelvic Floor</a></li>
+            <li><a href="index.html#condition-back">Back Pain</a></li>
+            <li><a href="index.html#condition-hip">Hip Pain</a></li>
+            <li><a href="index.html#condition-sports">Sports Injury Treatment</a></li>
+            <li><a href="index.html#condition-shoulder">Shoulder Pain</a></li>
+            <li><a href="index.html#condition-elbow">Elbow/Wrist Pain</a></li>
+            <li><a href="index.html#condition-post-surgical">Post-Surgical Rehab</a></li>
+            <li><a href="index.html#condition-vertigo">Vertigo</a></li>
+            <li><a href="index.html#condition-chronic">Chronic Pain</a></li>
+          </ul>
+        </div>
+        <a href="index.html#services">Approach</a>
+        <a href="careers.html" class="active">Careers</a>
+        <a href="index.html#testimonials">Testimonials</a>
+        <a href="index.html#hours">Hours</a>
+        <a href="index.html#booking" class="nav-cta">Book Now</a>
+      </nav>
+    </div>
+  </header>
+
+  <!-- ===== CAREERS HERO ===== -->
+  <section class="careers-hero">
+    <div class="container hero-grid">
+      <div class="hero-content">
+        <h1>Join Our Team</h1>
+        <p>
+          Be part of a compassionate, patient‑centered practice that's been serving
+          Holly Springs since 2009. We're looking for dedicated professionals who
+          share our commitment to exceptional care.
+        </p>
+        <div style="margin-top:36px;">
+          <a href="#openings" class="btn">View Open Positions</a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== WHY WORK WITH US ===== -->
+  <section id="about">
+    <div class="container">
+      <div class="about-grid">
+        <div class="about-text">
+          <span class="section-label">Why Village PT?</span>
+          <h2 class="section-title">A place where you can grow</h2>
+          <p>
+            We believe that great patient care starts with a happy, supported team.
+            At Village Physical Therapy, we foster a collaborative environment where
+            every team member is encouraged to develop their skills, pursue
+            specializations, and make a real difference in patients' lives.
+          </p>
+          <p>
+            We offer <span class="highlight">competitive compensation</span>,
+            continuing education allowances, flexible schedules, and a genuinely
+            warm workplace culture. Join us and become part of a practice that values
+            your growth and well-being as much as our patients'.
+          </p>
+          <a href="#openings" class="btn" style="margin-top:8px;">See Openings</a>
+        </div>
+        <div class="about-image">
+          <img src="assets/2026-Village-PT-Team-Photo.jpg" alt="Village Physical Therapy team" />
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== OPEN POSITIONS ===== -->
+  <section id="openings" style="background: var(--light-bg);">
+    <div class="container">
+      <div class="text-center">
+        <span class="section-label">Current Openings</span>
+        <h2 class="section-title">Join our growing team</h2>
+        <p class="section-sub mx-auto">
+          We're looking for passionate individuals who share our commitment to
+          exceptional patient care. If you don't see a role that fits, we're always
+          happy to hear from talented people — send us your resume!
+        </p>
+      </div>
+      <div class="jobs-grid">
+        <!-- Job 1 -->
+        <div class="job-card">
+          <i class="fas fa-user-md"></i>
+          <h4>Physical Therapist</h4>
+          <span class="job-type">Full‑time</span>
+          <p>Outpatient orthopedics. Experience with manual therapy and dry needling is a plus. New grads welcome!</p>
+          <a href="#" class="btn-sm">Apply Now</a>
+        </div>
+        <!-- Job 2 -->
+        <div class="job-card">
+          <i class="fas fa-hands"></i>
+          <h4>Massage Therapist</h4>
+          <span class="job-type">Part‑time</span>
+          <p>Complement our PT services with therapeutic massage. Must be licensed and insured.</p>
+          <a href="#" class="btn-sm">Apply Now</a>
+        </div>
+        <!-- Job 3 -->
+        <div class="job-card">
+          <i class="fas fa-clipboard-list"></i>
+          <h4>Front Desk Coordinator</h4>
+          <span class="job-type">Full‑time</span>
+          <p>Manage scheduling, patient intake, insurance verification, and provide a warm welcome to every visitor.</p>
+          <a href="#" class="btn-sm">Apply Now</a>
+        </div>
+        <!-- Job 4 -->
+        <div class="job-card">
+          <i class="fas fa-chart-line"></i>
+          <h4>Physical Therapy Aide</h4>
+          <span class="job-type">Part‑time</span>
+          <p>Assist therapists with patient care, maintain equipment, and help keep the clinic running smoothly.</p>
+          <a href="#" class="btn-sm">Apply Now</a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== BENEFITS ===== -->
+  <section style="padding: 80px 0;">
+    <div class="container">
+      <div class="text-center">
+        <span class="section-label">Perks &amp; Benefits</span>
+        <h2 class="section-title">We take care of our team</h2>
+        <p class="section-sub mx-auto">
+          At Village Physical Therapy, we believe in supporting our team members
+          both professionally and personally.
+        </p>
+      </div>
+      <div class="standard-grid">
+        <div class="standard-item">
+          <i class="fas fa-heartbeat"></i>
+          <h4>Health Insurance</h4>
+          <p>Medical, dental, and vision plans</p>
+        </div>
+        <div class="standard-item">
+          <i class="fas fa-graduation-cap"></i>
+          <h4>Continuing Ed</h4>
+          <p>Annual stipend for courses and certifications</p>
+        </div>
+        <div class="standard-item">
+          <i class="fas fa-clock"></i>
+          <h4>Flexible Schedule</h4>
+          <p>Work‑life balance that fits your life</p>
+        </div>
+        <div class="standard-item">
+          <i class="fas fa-hand-holding-heart"></i>
+          <h4>Supportive Culture</h4>
+          <p>Team outings, mentorship, and open communication</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== CTA ===== -->
+  <section class="cta-section">
+    <div class="container">
+      <h2>Ready to make a difference?</h2>
+      <p>
+        Send us your resume and cover letter, and we'll get in touch within 48 hours.
+      </p>
+      <a href="mailto:careers@villageptnc.com" class="btn btn-outline btn-large" style="border-color:var(--white);">Email Your Application</a>
+    </div>
+  </section>
+
+  <!-- ===== FOOTER ===== -->
+  <footer>
+    <div class="container">
+      <div class="footer-grid">
+        <div class="footer-brand">
+          <div class="logo">
+            <img src="assets/VPT_logo.png" alt="Village Physical Therapy Logo" style="height: 80px; width: auto; filter: brightness(0) invert(1);">
+          </div>
+          <p>
+            Established in 2009, we are dedicated to comprehensive rehabilitation
+            and empowering patients to return to their active lifestyle and sport.
+          </p>
+        </div>
+        <div class="footer-col">
+          <h5>Quick Links</h5>
+          <ul>
+            <li><a href="index.html#about">About</a></li>
+            <li><a href="index.html#conditions">What We Treat</a></li>
+            <li><a href="index.html#services">Approach</a></li>
+            <li><a href="careers.html">Careers</a></li>
+            <li><a href="index.html#testimonials">Testimonials</a></li>
+            <li><a href="index.html#hours">Hours</a></li>
+            <li><a href="index.html#booking">Book Now</a></li>
+          </ul>
+        </div>
+        <div class="footer-col">
+          <h5>Contact</h5>
+          <ul>
+            <li><i class="fas fa-phone" style="width:20px;"></i> (919) 555‑1234</li>
+            <li><i class="fas fa-envelope" style="width:20px;"></i> info@villageptnc.com</li>
+            <li><i class="fas fa-map-marker-alt" style="width:20px;"></i> Holly Springs, NC</li>
+          </ul>
+        </div>
+      </div>
+      <div class="footer-bottom">
+        <span>&copy; 2026 Village Physical Therapy. All rights reserved.</span>
+        <span>Designed with <i class="fas fa-heart" style="color:#e67e22;font-size:0.8rem;"></i> for our community</span>
+      </div>
+    </div>
+  </footer>
+
+  <!-- ===== SCRIPTS ===== -->
+  <script>
+    // Hamburger toggle
+    const hamburger = document.getElementById('hamburger');
+    const nav = document.getElementById('nav');
+    hamburger.addEventListener('click', () => {
+      nav.classList.toggle('open');
+    });
+    nav.querySelectorAll('a:not(.dropdown-menu a)').forEach(link => {
+      link.addEventListener('click', () => {
+        nav.classList.remove('open');
+      });
+    });
+
+    // Mobile dropdown
+    const dropdown = document.getElementById('conditionsDropdown');
+    if (window.innerWidth <= 992) {
+      dropdown.addEventListener('click', function(e) {
+        e.preventDefault();
+        this.classList.toggle('open');
+      });
+    }
+    window.addEventListener('resize', function() {
+      if (window.innerWidth > 992) {
+        dropdown.classList.remove('open');
+      }
+    });
+  </script>
+</body>
+</html>
