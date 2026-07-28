@@ -4,7 +4,7 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Village Physical Therapy – Holly Springs NC</title>
-  <!-- Google Fonts: Cinzel for headings, Inter for body -->
+  <!-- Google Fonts -->
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@400;600;700;900&family=Inter:opsz,wght@14..32,400;14..32,500;14..32,600;14..32,700&display=swap" rel="stylesheet" />
@@ -62,21 +62,18 @@
       --transition: 0.25s ease;
     }
 
-    /* ----- TYPOGRAPHY: Cinzel for Headings, Inter for Body ----- */
+    /* ----- TYPOGRAPHY ----- */
     h1, h2, h3, h4, h5, .logo, nav a, .section-label, .btn, .hero-badges span {
       font-family: 'Cinzel', serif;
     }
-
     h1, h2, h3, h4, h5 {
       font-weight: 700;
       letter-spacing: -0.02em;
     }
-
     .btn, .section-label, nav a {
       font-weight: 600;
       letter-spacing: 0.02em;
     }
-
     p, li, blockquote, .form-control, .service-card p, .standard-item p, .testimonial-card blockquote, .footer-brand p, .footer-col ul li, .booking-form label, .hour-item .time {
       font-family: 'Inter', sans-serif;
     }
@@ -112,6 +109,23 @@
       padding: 18px 48px;
       font-size: 1.2rem;
     }
+    .btn-sm {
+      padding: 8px 20px;
+      font-size: 0.85rem;
+      border-radius: 50px;
+      background: var(--secondary);
+      color: var(--white);
+      border: none;
+      cursor: pointer;
+      transition: background var(--transition);
+      font-family: 'Cinzel', serif;
+      font-weight: 600;
+      letter-spacing: 0.02em;
+      display: inline-block;
+    }
+    .btn-sm:hover {
+      background: var(--secondary-light);
+    }
 
     /* ----- HEADER / NAVIGATION ----- */
     header {
@@ -122,7 +136,6 @@
       top: 0;
       z-index: 100;
     }
-
     .header-inner {
       display: flex;
       align-items: center;
@@ -130,7 +143,6 @@
       flex-wrap: wrap;
       gap: 16px;
     }
-
     .logo {
       display: flex;
       align-items: center;
@@ -145,7 +157,6 @@
       width: auto;
       display: block;
     }
-
     nav {
       display: flex;
       align-items: center;
@@ -327,7 +338,7 @@
       font-size: 1.1rem;
     }
 
-    /* ----- SECTION COMMON ----- */
+    /* ----- SECTIONS COMMON ----- */
     section {
       padding: 80px 0;
     }
@@ -389,7 +400,6 @@
       aspect-ratio: 4/3;
       object-fit: cover;
     }
-
     .standard-grid {
       display: grid;
       grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
@@ -425,7 +435,7 @@
       color: var(--text-muted);
     }
 
-    /* ----- SERVICES (original) ----- */
+    /* ----- SERVICES ----- */
     .services-grid {
       display: grid;
       grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
@@ -462,7 +472,7 @@
       line-height: 1.6;
     }
 
-    /* ----- CONDITIONS (new) ----- */
+    /* ----- CONDITIONS GRID (cards) ----- */
     .conditions-grid {
       display: grid;
       grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
@@ -475,6 +485,7 @@
       box-shadow: var(--shadow);
       overflow: hidden;
       transition: transform var(--transition), box-shadow var(--transition);
+      cursor: pointer;
     }
     .condition-card:hover {
       transform: translateY(-6px);
@@ -502,21 +513,95 @@
       line-height: 1.6;
       margin-bottom: 16px;
     }
-    .condition-card .btn-sm {
-      padding: 8px 20px;
-      font-size: 0.85rem;
-      border-radius: 50px;
-      background: var(--secondary);
-      color: var(--white);
-      border: none;
-      cursor: pointer;
-      transition: background var(--transition);
-      font-family: 'Cinzel', serif;
-      font-weight: 600;
-      letter-spacing: 0.02em;
+
+    /* ----- DETAIL PAGE (standalone view) ----- */
+    #detail-page {
+      display: none;
+      background: #f8fafc;
     }
-    .condition-card .btn-sm:hover {
-      background: var(--secondary-light);
+    .detail-hero {
+      width: 100%;
+      height: 50vh;
+      min-height: 300px;
+      background-size: cover;
+      background-position: center;
+      position: relative;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+    .detail-hero::after {
+      content: '';
+      position: absolute;
+      inset: 0;
+      background: rgba(11, 59, 92, 0.55);
+    }
+    .detail-hero .container {
+      position: relative;
+      z-index: 2;
+      text-align: center;
+      color: var(--white);
+    }
+    .detail-hero h1 {
+      font-size: 3.5rem;
+      font-weight: 700;
+      letter-spacing: -1px;
+    }
+    .detail-hero .breadcrumb {
+      font-family: 'Inter', sans-serif;
+      font-size: 0.9rem;
+      opacity: 0.8;
+      margin-bottom: 12px;
+    }
+    .detail-hero .breadcrumb a {
+      color: var(--white);
+      text-decoration: underline;
+      text-underline-offset: 2px;
+    }
+    .detail-content {
+      max-width: 900px;
+      margin: -40px auto 60px;
+      background: var(--white);
+      padding: 48px 56px;
+      border-radius: var(--radius);
+      box-shadow: var(--shadow);
+      position: relative;
+      z-index: 3;
+    }
+    .detail-content h2 {
+      font-size: 2rem;
+      color: var(--primary);
+      margin: 24px 0 12px;
+    }
+    .detail-content p {
+      margin-bottom: 16px;
+      color: var(--text-dark);
+      line-height: 1.8;
+    }
+    .detail-content ul {
+      padding-left: 24px;
+      margin: 16px 0 24px;
+    }
+    .detail-content ul li {
+      margin-bottom: 8px;
+      list-style-type: disc;
+      color: var(--text-dark);
+    }
+    .detail-back-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      background: transparent;
+      border: none;
+      color: var(--primary);
+      font-weight: 600;
+      cursor: pointer;
+      font-size: 1rem;
+      margin-bottom: 20px;
+      transition: color var(--transition);
+    }
+    .detail-back-btn:hover {
+      color: var(--secondary);
     }
 
     /* ----- VIDEO SECTION ----- */
@@ -596,7 +681,7 @@
       font-size: 0.9rem;
     }
 
-    /* ----- HOURS SECTION ----- */
+    /* ----- HOURS ----- */
     .hours-grid {
       display: grid;
       grid-template-columns: repeat(6, 1fr);
@@ -708,7 +793,7 @@
       margin-top: 30px;
     }
 
-    /* ----- CTA PHOTO BACKGROUND ----- */
+    /* ----- CTA ----- */
     .cta-section {
       background: linear-gradient(rgba(11, 59, 92, 0.80), rgba(11, 59, 92, 0.90)), url('assets/cta-background.jpg');
       background-size: cover;
@@ -837,6 +922,13 @@
         grid-template-columns: repeat(3, 1fr);
         max-width: 600px;
       }
+      .detail-hero h1 {
+        font-size: 2.6rem;
+      }
+      .detail-content {
+        padding: 32px 24px;
+        margin: -30px 16px 40px;
+      }
     }
 
     @media (max-width: 768px) {
@@ -911,6 +1003,17 @@
         grid-template-columns: repeat(2, 1fr);
         max-width: 400px;
       }
+      .detail-hero {
+        height: 40vh;
+        min-height: 200px;
+      }
+      .detail-hero h1 {
+        font-size: 2rem;
+      }
+      .detail-content {
+        padding: 24px 16px;
+        margin: -20px 12px 30px;
+      }
     }
 
     @media (max-width: 480px) {
@@ -949,6 +1052,9 @@
       }
       .hour-item {
         padding: 16px 8px;
+      }
+      .detail-hero h1 {
+        font-size: 1.6rem;
       }
     }
   </style>
@@ -992,392 +1098,318 @@
     </div>
   </header>
 
-  <!-- ===== HERO ===== -->
-  <section class="hero">
-    <div class="container hero-grid">
-      <div class="hero-content">
-        <h1>Welcome to <i>Village</i> Physical Therapy</h1>
-        <p>
-          Since 2009, we've been helping Holly Springs residents recover, rebuild,
-          and return to the activities they love — with personalized, one-on-one care
-          from licensed therapists who truly listen.
-        </p>
-        <div class="hero-badges">
-          <span><i class="fas fa-star"></i> Top-Rated PT in Holly Springs</span>
-          <span><i class="fas fa-clock"></i> Early morning &amp; evening appointments</span>
-          <span><i class="fas fa-user-md"></i> Licensed PTs, one-on-one care</span>
-        </div>
-        <div style="margin-top:36px;">
-          <a href="#booking" class="btn">Schedule an Appointment</a>
+  <!-- ===== MAIN CONTENT (hidden when detail is open) ===== -->
+  <div id="main-content">
+    <!-- HERO -->
+    <section class="hero">
+      <div class="container hero-grid">
+        <div class="hero-content">
+          <h1>Welcome to <i>Village</i> Physical Therapy</h1>
+          <p>
+            Since 2009, we've been helping Holly Springs residents recover, rebuild,
+            and return to the activities they love — with personalized, one-on-one care
+            from licensed therapists who truly listen.
+          </p>
+          <div class="hero-badges">
+            <span><i class="fas fa-star"></i> Top-Rated PT in Holly Springs</span>
+            <span><i class="fas fa-clock"></i> Early morning &amp; evening appointments</span>
+            <span><i class="fas fa-user-md"></i> Licensed PTs, one-on-one care</span>
+          </div>
+          <div style="margin-top:36px;">
+            <a href="#booking" class="btn">Schedule an Appointment</a>
+          </div>
         </div>
       </div>
-    </div>
-  </section>
+    </section>
 
-  <!-- ===== ABOUT + STANDARD ===== -->
-  <section id="about">
-    <div class="container">
-      <div class="about-grid">
-        <div class="about-text">
-          <span class="section-label">About Us</span>
-          <h2 class="section-title">Care that puts <br />you first.</h2>
-          <p>
-            At Village Physical Therapy, we believe healing happens best in a
-            <span class="highlight">warm, welcoming environment</span> where you're
-            treated like family. Our licensed physical therapists spend dedicated
-            one-on-one time with every patient, building individualized treatment
-            plans that address your unique goals — not just your diagnosis.
-          </p>
-          <p>
-            Whether you're dealing with neck or back pain, recovering from surgery,
-            training for a sport, or managing a chronic condition like Parkinson's
-            Disease, we offer specialized, evidence-based care — including dry needling,
-            cupping, spinal manipulation, and LSVT BIG® therapy. We've also added
-            <strong>massage therapy</strong> to help you relax and recover even faster.
-          </p>
-          <a href="#booking" class="btn" style="margin-top:8px;">Get Started</a>
+    <!-- ABOUT -->
+    <section id="about">
+      <div class="container">
+        <div class="about-grid">
+          <div class="about-text">
+            <span class="section-label">About Us</span>
+            <h2 class="section-title">Care that puts <br />you first.</h2>
+            <p>
+              At Village Physical Therapy, we believe healing happens best in a
+              <span class="highlight">warm, welcoming environment</span> where you're
+              treated like family. Our licensed physical therapists spend dedicated
+              one-on-one time with every patient, building individualized treatment
+              plans that address your unique goals — not just your diagnosis.
+            </p>
+            <p>
+              Whether you're dealing with neck or back pain, recovering from surgery,
+              training for a sport, or managing a chronic condition like Parkinson's
+              Disease, we offer specialized, evidence-based care — including dry needling,
+              cupping, spinal manipulation, and LSVT BIG® therapy. We've also added
+              <strong>massage therapy</strong> to help you relax and recover even faster.
+            </p>
+            <a href="#booking" class="btn" style="margin-top:8px;">Get Started</a>
+          </div>
+          <div class="about-image">
+            <img src="assets/Physical-therapy-practice-Holly-springs-NC.jpg" alt="Village Physical Therapy team in action" />
+          </div>
         </div>
-        <div class="about-image">
-          <img src="assets/Physical-therapy-practice-Holly-springs-NC.jpg" alt="Village Physical Therapy team in action" />
+
+        <div style="margin-top:60px;">
+          <div class="text-center">
+            <span class="section-label">The Village Standard</span>
+            <h2 class="section-title">Expert care, comfortable atmosphere</h2>
+          </div>
+          <div class="standard-grid">
+            <div class="standard-item">
+              <i class="fas fa-user-check"></i>
+              <h4>Individualized Care</h4>
+              <p>with a licensed Physical Therapist</p>
+            </div>
+            <div class="standard-item">
+              <i class="fas fa-calendar-alt"></i>
+              <h4>Flexible Scheduling</h4>
+              <p>Early morning &amp; evening appointments</p>
+            </div>
+            <div class="standard-item">
+              <i class="fas fa-heart"></i>
+              <h4>Compassionate Environment</h4>
+              <p>Warm, welcoming, and supportive</p>
+            </div>
+            <div class="standard-item">
+              <i class="fas fa-hand-holding-heart"></i>
+              <h4>Cutting-Edge Therapies</h4>
+              <p>Dry needling, cupping, spinal adjustments</p>
+            </div>
+          </div>
         </div>
       </div>
+    </section>
 
-      <div style="margin-top:60px;">
+    <!-- CONDITIONS -->
+    <section id="conditions" style="background:var(--light-bg);">
+      <div class="container">
         <div class="text-center">
-          <span class="section-label">The Village Standard</span>
-          <h2 class="section-title">Expert care, comfortable atmosphere</h2>
+          <span class="section-label">What We Treat</span>
+          <h2 class="section-title">Conditions we help you overcome</h2>
+          <p class="section-sub mx-auto">
+            Whether you're searching for relief from a specific injury or a chronic condition,
+            our team uses proven techniques to get you back to feeling your best.
+          </p>
         </div>
-        <div class="standard-grid">
-          <div class="standard-item">
-            <i class="fas fa-user-check"></i>
-            <h4>Individualized Care</h4>
-            <p>with a licensed Physical Therapist</p>
-          </div>
-          <div class="standard-item">
-            <i class="fas fa-calendar-alt"></i>
-            <h4>Flexible Scheduling</h4>
-            <p>Early morning &amp; evening appointments</p>
-          </div>
-          <div class="standard-item">
-            <i class="fas fa-heart"></i>
-            <h4>Compassionate Environment</h4>
-            <p>Warm, welcoming, and supportive</p>
-          </div>
-          <div class="standard-item">
-            <i class="fas fa-hand-holding-heart"></i>
-            <h4>Cutting-Edge Therapies</h4>
-            <p>Dry needling, cupping, spinal adjustments</p>
-          </div>
+        <div class="conditions-grid" id="conditionsGrid">
+          <!-- Cards will be rendered by JavaScript -->
         </div>
       </div>
-    </div>
-  </section>
+    </section>
 
-  <!-- ===== CONDITIONS ===== -->
-  <section id="conditions" style="background:var(--light-bg);">
-    <div class="container">
-      <div class="text-center">
-        <span class="section-label">What We Treat</span>
-        <h2 class="section-title">Conditions we help you overcome</h2>
-        <p class="section-sub mx-auto">
-          Whether you're searching for relief from a specific injury or a chronic condition,
-          our team uses proven techniques to get you back to feeling your best.
-        </p>
+    <!-- VIDEO -->
+    <section class="video-section">
+      <div class="container">
+        <div class="text-center">
+          <span class="section-label" style="background:rgba(255,255,255,0.15); color:var(--white);">See the Difference</span>
+          <h2 class="section-title">Watch how we help patients move better</h2>
+          <p class="section-sub mx-auto">Get a glimpse of our clinic, our team, and the hands-on care that sets Village PT apart.</p>
+        </div>
+        <div class="video-wrapper">
+          <video controls autoplay muted loop playsinline poster="img-placehold.png">
+            <source src="assets/physiotherapist-working-with-elderly-patient-in-cl-2025-12-17-10-09-53-utc.mp4" type="video/mp4">
+            Your browser does not support the video tag.
+          </video>
+        </div>
       </div>
-      <div class="conditions-grid">
-        <div class="condition-card" id="condition-neck-back">
-          <img src="assets/relaxing-massage-therapy-for-health-and-wellness-2026-03-10-02-04-06-utc.jpg" alt="Therapist treating neck and back pain" />
-          <div class="condition-body">
-            <h4>Neck &amp; Back Pain</h4>
-            <p>Comprehensive relief for acute and chronic spinal issues using manual therapy, McKenzie Method, and targeted exercises.</p>
-            <a href="#booking" class="btn-sm">Get Relief</a>
-          </div>
+    </section>
+
+    <!-- SERVICES -->
+    <section id="services" style="background:var(--light-bg);">
+      <div class="container">
+        <div class="text-center">
+          <span class="section-label">Our Approach</span>
+          <h2 class="section-title">Evidence-based techniques for real results</h2>
+          <p class="section-sub mx-auto">We combine proven manual therapies with cutting-edge modalities to address the root cause of your pain.</p>
         </div>
-        <div class="condition-card" id="condition-sports">
-          <img src="assets/sports-pain-and-leg-injury-by-woman-hockey-player-2026-03-25-06-56-42-utc 1.png" alt="Athlete receiving sports injury rehabilitation" />
-          <div class="condition-body">
-            <h4>Sports Injuries</h4>
-            <p>Sport-specific rehab to help you return to the field, court, or track stronger and more resilient than before.</p>
-            <a href="#booking" class="btn-sm">Get Relief</a>
+        <div class="services-grid">
+          <div class="service-card">
+            <i class="fas fa-hands"></i>
+            <h4>Manual Therapy</h4>
+            <p>Mulligan Concept, McKenzie Method, Maitland Concept — hands-on techniques to restore mobility and reduce pain.</p>
           </div>
-        </div>
-        <div class="condition-card" id="condition-post-op">
-          <img src="assets/recovering-asian-male-patient-wearing-arm-sling-s-2026-01-05-00-15-56-utc 1.png" alt="Patient in post-operative rehabilitation" />
-          <div class="condition-body">
-            <h4>Post-Operative Care</h4>
-            <p>Guided rehabilitation after surgery to restore strength, mobility, and confidence in your recovery.</p>
-            <a href="#booking" class="btn-sm">Get Relief</a>
-          </div>
-        </div>
-        <div class="condition-card" id="condition-pelvic">
-          <img src="assets/woman-sitting-holding-stomach-indoors-with-cream-c-2026-03-25-04-33-55-utc 1.png" alt="Pelvic floor therapy session" />
-          <div class="condition-body">
-            <h4>Pelvic Floor</h4>
-            <p>Specialized care for pelvic health concerns including incontinence, pelvic pain, and pre/postnatal support.</p>
-            <a href="#booking" class="btn-sm">Get Relief</a>
-          </div>
-        </div>
-        <div class="condition-card" id="condition-vertigo">
-          <img src="assets/bare-feet-on-wooden-floor-by-chair-legs-2026-03-19-09-28-12-utc 1.png" alt="Vestibular therapy for vertigo and balance" />
-          <div class="condition-body">
-            <h4>Vertigo &amp; Balance</h4>
-            <p>Vestibular therapy to reduce dizziness, improve stability, and help you move confidently again.</p>
-            <a href="#booking" class="btn-sm">Get Relief</a>
-          </div>
-        </div>
-        <div class="condition-card" id="condition-parkinsons">
-          <img src="assets/senior-woman-walks-with-support-in-hospital-2026-03-16-02-45-48-utc 1.png" alt="LSVT BIG therapy for Parkinson's Disease" />
-          <div class="condition-body">
-            <h4>Parkinson's Disease</h4>
-            <p>LSVT BIG®-certified therapy designed to improve movement, balance, and overall quality of life.</p>
-            <a href="#booking" class="btn-sm">Get Relief</a>
-          </div>
-        </div>
-        <div class="condition-card" id="condition-dry-needling">
-          <img src="assets/acupuncture-treatment-with-fine-needles-for-therap-2026-01-09-08-28-14-utc 1.png" alt="Dry needling treatment" />
-          <div class="condition-body">
+          <div class="service-card">
+            <i class="fas fa-syringe"></i>
             <h4>Dry Needling</h4>
-            <p>Skilled intervention using thin filiform needles to target myofascial trigger points and reduce pain.</p>
-            <a href="#booking" class="btn-sm">Get Relief</a>
+            <p>Targeted trigger point therapy using thin filiform needles to release muscle tension and alleviate pain.</p>
           </div>
-        </div>
-        <div class="condition-card" id="condition-cupping">
-          <img src="assets/cupping-therapy-session-for-wellbeing-and-relaxati-2026-01-05-22-54-16-utc 1.png" alt="Cupping therapy" />
-          <div class="condition-body">
+          <div class="service-card">
+            <i class="fas fa-glass-whiskey"></i>
             <h4>Cupping</h4>
-            <p>Hand-pump assisted cupping to create local suction, helping relieve myofascial pain and improve circulation.</p>
-            <a href="#booking" class="btn-sm">Get Relief</a>
+            <p>Hand-pump assisted suction cups to treat myofascial pain, improve circulation, and enhance recovery.</p>
+          </div>
+          <div class="service-card">
+            <i class="fas fa-tape"></i>
+            <h4>Kinesio Taping</h4>
+            <p>Support and stability for muscles and joints without restricting range of motion — plus McConnell taping for patellofemoral pain.</p>
+          </div>
+          <div class="service-card">
+            <i class="fas fa-dumbbell"></i>
+            <h4>Strength &amp; Neuromuscular Training</h4>
+            <p>Functional Movement Screen, blood-flow restriction training, TRX suspension, and sport-specific return-to-play programs.</p>
+          </div>
+          <div class="service-card">
+            <i class="fas fa-baby"></i>
+            <h4>Women's Health &amp; Vestibular Rehab</h4>
+            <p>Pelvic floor therapy, prenatal/postpartum care, and vestibular rehabilitation for dizziness and balance disorders.</p>
           </div>
         </div>
-        <div class="condition-card" id="condition-womens-health">
-          <img src="assets/woman-reclining-therapist-s-hand-on-chair-arm-2026-03-05-11-52-43-utc 1.png" alt="Women's health physical therapy" />
-          <div class="condition-body">
-            <h4>Women's Health</h4>
-            <p>Pelvic pain, urinary incontinence, prenatal &amp; postpartum care, osteoporosis, and fibromyalgia.</p>
-            <a href="#booking" class="btn-sm">Get Relief</a>
+      </div>
+    </section>
+
+    <!-- TESTIMONIALS -->
+    <section id="testimonials">
+      <div class="container">
+        <div class="text-center">
+          <span class="section-label">Testimonials</span>
+          <h2 class="section-title">What our patients say</h2>
+          <p class="section-sub mx-auto">Real stories from real people who found their path back to an active life.</p>
+        </div>
+        <div class="testimonial-grid">
+          <div class="testimonial-card">
+            <blockquote>
+              Dr. Sarah Ferguson is the best of the best. She helped rehab my shoulder
+              after 1 failed attempt with a different physical therapist. I was worried
+              I was going to need surgery, and Sarah was the solution.
+            </blockquote>
+            <div class="author"><i class="fas fa-user-circle"></i> – Shoulder patient</div>
+          </div>
+          <div class="testimonial-card">
+            <blockquote>
+              I have been to Village PT for several different problems over the years.
+              I would not go anywhere else. The staff are all knowledgeable and
+              professional. They make therapy something to look forward to.
+            </blockquote>
+            <div class="author"><i class="fas fa-user-circle"></i> – Long-term patient</div>
+          </div>
+          <div class="testimonial-card">
+            <blockquote>
+              I came to Village PT after a back fracture. Aaron worked with me starting
+              at my ability level and steadily increasing difficulty. Over time I saw
+              gains that I wasn't sure would return.
+            </blockquote>
+            <div class="author"><i class="fas fa-user-circle"></i> – Back injury recovery</div>
           </div>
         </div>
-        <div class="condition-card" id="condition-vestibular">
-          <img src="assets/young-female-doing-exercises-in-fitness-clinic-2026-03-24-08-43-11-utc 1.png" alt="Vestibular rehabilitation" />
-          <div class="condition-body">
-            <h4>Vestibular Rehab</h4>
-            <p>Balance concerns, dizziness, BPPV, motion sensitivity, post-concussion, and more.</p>
-            <a href="#booking" class="btn-sm">Get Relief</a>
+      </div>
+    </section>
+
+    <!-- HOURS -->
+    <section id="hours" style="background: var(--light-bg);">
+      <div class="container">
+        <div class="text-center">
+          <span class="section-label">Clinic Hours</span>
+          <h2 class="section-title">We're open to serve you</h2>
+          <p class="section-sub mx-auto">Visit us during our convenient weekday hours – we're here to help you move better.</p>
+        </div>
+        <div class="hours-grid">
+          <div class="hour-item"><div class="day">Monday</div><div class="time">7:00 – 5:30</div></div>
+          <div class="hour-item"><div class="day">Tuesday</div><div class="time">7:00 – 5:30</div></div>
+          <div class="hour-item"><div class="day">Wednesday</div><div class="time">7:00 – 5:30</div></div>
+          <div class="hour-item"><div class="day">Thursday</div><div class="time">7:00 – 5:30</div></div>
+          <div class="hour-item"><div class="day">Friday</div><div class="time">7:00 – 5:30</div></div>
+          <div class="hour-item"><div class="day">Sat – Sun</div><div class="time">Closed</div></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- BOOKING -->
+    <section id="booking" class="booking-section">
+      <div class="container">
+        <div class="text-center" style="margin-bottom: 40px;">
+          <span class="section-label">Book an Appointment</span>
+          <h2 class="section-title">Ready to start your recovery?</h2>
+          <p class="section-sub mx-auto">Fill out the form below and our team will get back to you within 24 hours to confirm your visit.</p>
+        </div>
+        <div class="booking-form">
+          <form>
+            <div class="form-grid">
+              <div class="form-group">
+                <label for="name">Full Name *</label>
+                <input type="text" id="name" class="form-control" placeholder="John Doe" required>
+              </div>
+              <div class="form-group">
+                <label for="email">Email Address *</label>
+                <input type="email" id="email" class="form-control" placeholder="john@example.com" required>
+              </div>
+              <div class="form-group">
+                <label for="phone">Phone Number</label>
+                <input type="tel" id="phone" class="form-control" placeholder="(919) 555-1234">
+              </div>
+              <div class="form-group">
+                <label for="service">Service Interested In *</label>
+                <select id="service" class="form-control" required>
+                  <option value="">Select a service...</option>
+                  <option>Neck & Back Pain</option>
+                  <option>Post-Operative Care</option>
+                  <option>Sports Injuries</option>
+                  <option>Pelvic Floor</option>
+                  <option>Vertigo & Balance</option>
+                  <option>Parkinson's Disease</option>
+                  <option>Massage Therapy</option>
+                  <option>General Physical Therapy</option>
+                </select>
+              </div>
+              <div class="form-group">
+                <label for="date">Preferred Date</label>
+                <input type="date" id="date" class="form-control">
+              </div>
+              <div class="form-group">
+                <label for="time">Preferred Time</label>
+                <input type="time" id="time" class="form-control">
+              </div>
+              <div class="form-group full-width">
+                <label for="message">Additional Notes</label>
+                <textarea id="message" class="form-control" rows="4" placeholder="Any specific concerns or requests..."></textarea>
+              </div>
+              <div class="form-group full-width">
+                <button type="submit" class="btn">Request Appointment</button>
+              </div>
+            </div>
+          </form>
+          <div class="booking-info-buttons">
+            <span style="color: var(--text-muted); font-weight: 500;">Or reach out directly:</span>
+            <a href="#" class="btn" style="background: var(--secondary); color: var(--white); padding: 10px 28px; font-size: 0.9rem;">Call (919) 555-1234</a>
+            <a href="#" class="btn" style="background: var(--primary); color: var(--white); padding: 10px 28px; font-size: 0.9rem;">Email Us</a>
           </div>
         </div>
       </div>
-    </div>
-  </section>
+    </section>
 
-  <!-- ===== VIDEO SECTION (UPDATED with MP4) ===== -->
-  <section class="video-section">
+    <!-- CTA -->
+    <section class="cta-section" id="contact">
+      <div class="container">
+        <h2>Your journey to better movement starts here</h2>
+        <p>
+          Whether you're recovering from an injury or looking to improve your quality of life,
+          our team is ready to help. Book your appointment today.
+        </p>
+        <a href="#booking" class="btn btn-outline btn-large" style="border-color:var(--white);">Book Now</a>
+      </div>
+    </section>
+  </div>
+
+  <!-- ===== DETAIL PAGE (standalone view) ===== -->
+  <div id="detail-page">
+    <div class="detail-hero" id="detailHero">
+      <div class="container">
+        <div class="breadcrumb"><a href="#" onclick="closeDetail(); return false;">Home</a> &gt; <a href="#conditions" onclick="closeDetail(); return false;">Conditions</a> &gt; <span id="detailBreadcrumb">Condition</span></div>
+        <h1 id="detailTitle">Condition Name</h1>
+      </div>
+    </div>
     <div class="container">
-      <div class="text-center">
-        <span class="section-label" style="background:rgba(255,255,255,0.15); color:var(--white);">See the Difference</span>
-        <h2 class="section-title">Watch how we help patients move better</h2>
-        <p class="section-sub mx-auto">Get a glimpse of our clinic, our team, and the hands-on care that sets Village PT apart.</p>
-      </div>
-      <div class="video-wrapper">
-        <video controls autoplay muted loop playsinline poster="img-placehold.png">
-          <source src="assets/physiotherapist-working-with-elderly-patient-in-cl-2025-12-17-10-09-53-utc.mp4" type="video/mp4">
-          Your browser does not support the video tag.
-        </video>
-      </div>
-    </div>
-  </section>
-
-  <!-- ===== SERVICES ===== -->
-  <section id="services" style="background:var(--light-bg);">
-    <div class="container">
-      <div class="text-center">
-        <span class="section-label">Our Approach</span>
-        <h2 class="section-title">Evidence-based techniques for real results</h2>
-        <p class="section-sub mx-auto">We combine proven manual therapies with cutting-edge modalities to address the root cause of your pain.</p>
-      </div>
-      <div class="services-grid">
-        <div class="service-card">
-          <i class="fas fa-hands"></i>
-          <h4>Manual Therapy</h4>
-          <p>Mulligan Concept, McKenzie Method, Maitland Concept — hands-on techniques to restore mobility and reduce pain.</p>
+      <div class="detail-content" id="detailContent">
+        <button class="detail-back-btn" onclick="closeDetail(); return false;"><i class="fas fa-arrow-left"></i> Back to all conditions</button>
+        <div id="detailBody">
+          <!-- populated by JS -->
         </div>
-        <div class="service-card">
-          <i class="fas fa-syringe"></i>
-          <h4>Dry Needling</h4>
-          <p>Targeted trigger point therapy using thin filiform needles to release muscle tension and alleviate pain.</p>
-        </div>
-        <div class="service-card">
-          <i class="fas fa-glass-whiskey"></i>
-          <h4>Cupping</h4>
-          <p>Hand-pump assisted suction cups to treat myofascial pain, improve circulation, and enhance recovery.</p>
-        </div>
-        <div class="service-card">
-          <i class="fas fa-tape"></i>
-          <h4>Kinesio Taping</h4>
-          <p>Support and stability for muscles and joints without restricting range of motion — plus McConnell taping for patellofemoral pain.</p>
-        </div>
-        <div class="service-card">
-          <i class="fas fa-dumbbell"></i>
-          <h4>Strength &amp; Neuromuscular Training</h4>
-          <p>Functional Movement Screen, blood-flow restriction training, TRX suspension, and sport-specific return-to-play programs.</p>
-        </div>
-        <div class="service-card">
-          <i class="fas fa-baby"></i>
-          <h4>Women's Health &amp; Vestibular Rehab</h4>
-          <p>Pelvic floor therapy, prenatal/postpartum care, and vestibular rehabilitation for dizziness and balance disorders.</p>
+        <div style="margin-top: 32px;">
+          <a href="#booking" class="btn" onclick="closeDetail(); return false;">Book an Appointment</a>
         </div>
       </div>
     </div>
-  </section>
-
-  <!-- ===== TESTIMONIALS ===== -->
-  <section id="testimonials">
-    <div class="container">
-      <div class="text-center">
-        <span class="section-label">Testimonials</span>
-        <h2 class="section-title">What our patients say</h2>
-        <p class="section-sub mx-auto">Real stories from real people who found their path back to an active life.</p>
-      </div>
-      <div class="testimonial-grid">
-        <div class="testimonial-card">
-          <blockquote>
-            Dr. Sarah Ferguson is the best of the best. She helped rehab my shoulder
-            after 1 failed attempt with a different physical therapist. I was worried
-            I was going to need surgery, and Sarah was the solution.
-          </blockquote>
-          <div class="author"><i class="fas fa-user-circle"></i> – Shoulder patient</div>
-        </div>
-        <div class="testimonial-card">
-          <blockquote>
-            I have been to Village PT for several different problems over the years.
-            I would not go anywhere else. The staff are all knowledgeable and
-            professional. They make therapy something to look forward to.
-          </blockquote>
-          <div class="author"><i class="fas fa-user-circle"></i> – Long-term patient</div>
-        </div>
-        <div class="testimonial-card">
-          <blockquote>
-            I came to Village PT after a back fracture. Aaron worked with me starting
-            at my ability level and steadily increasing difficulty. Over time I saw
-            gains that I wasn't sure would return.
-          </blockquote>
-          <div class="author"><i class="fas fa-user-circle"></i> – Back injury recovery</div>
-        </div>
-      </div>
-    </div>
-  </section>
-
-  <!-- ===== HOURS ===== -->
-  <section id="hours" style="background: var(--light-bg);">
-    <div class="container">
-      <div class="text-center">
-        <span class="section-label">Clinic Hours</span>
-        <h2 class="section-title">We're open to serve you</h2>
-        <p class="section-sub mx-auto">Visit us during our convenient weekday hours – we're here to help you move better.</p>
-      </div>
-      <div class="hours-grid">
-        <div class="hour-item">
-          <div class="day">Monday</div>
-          <div class="time">7:00 – 5:30</div>
-        </div>
-        <div class="hour-item">
-          <div class="day">Tuesday</div>
-          <div class="time">7:00 – 5:30</div>
-        </div>
-        <div class="hour-item">
-          <div class="day">Wednesday</div>
-          <div class="time">7:00 – 5:30</div>
-        </div>
-        <div class="hour-item">
-          <div class="day">Thursday</div>
-          <div class="time">7:00 – 5:30</div>
-        </div>
-        <div class="hour-item">
-          <div class="day">Friday</div>
-          <div class="time">7:00 – 5:30</div>
-        </div>
-        <div class="hour-item">
-          <div class="day">Sat – Sun</div>
-          <div class="time">Closed</div>
-        </div>
-      </div>
-    </div>
-  </section>
-
-  <!-- ===== BOOKING FORM ===== -->
-  <section id="booking" class="booking-section">
-    <div class="container">
-      <div class="text-center" style="margin-bottom: 40px;">
-        <span class="section-label">Book an Appointment</span>
-        <h2 class="section-title">Ready to start your recovery?</h2>
-        <p class="section-sub mx-auto">Fill out the form below and our team will get back to you within 24 hours to confirm your visit.</p>
-      </div>
-
-      <div class="booking-form">
-        <form>
-          <div class="form-grid">
-            <div class="form-group">
-              <label for="name">Full Name *</label>
-              <input type="text" id="name" class="form-control" placeholder="John Doe" required>
-            </div>
-            <div class="form-group">
-              <label for="email">Email Address *</label>
-              <input type="email" id="email" class="form-control" placeholder="john@example.com" required>
-            </div>
-            <div class="form-group">
-              <label for="phone">Phone Number</label>
-              <input type="tel" id="phone" class="form-control" placeholder="(919) 555-1234">
-            </div>
-            <div class="form-group">
-              <label for="service">Service Interested In *</label>
-              <select id="service" class="form-control" required>
-                <option value="">Select a service...</option>
-                <option>Neck & Back Pain</option>
-                <option>Post-Operative Care</option>
-                <option>Sports Injuries</option>
-                <option>Pelvic Floor</option>
-                <option>Vertigo & Balance</option>
-                <option>Parkinson's Disease</option>
-                <option>Massage Therapy</option>
-                <option>General Physical Therapy</option>
-              </select>
-            </div>
-            <div class="form-group">
-              <label for="date">Preferred Date</label>
-              <input type="date" id="date" class="form-control">
-            </div>
-            <div class="form-group">
-              <label for="time">Preferred Time</label>
-              <input type="time" id="time" class="form-control">
-            </div>
-            <div class="form-group full-width">
-              <label for="message">Additional Notes</label>
-              <textarea id="message" class="form-control" rows="4" placeholder="Any specific concerns or requests..."></textarea>
-            </div>
-            <div class="form-group full-width">
-              <button type="submit" class="btn">Request Appointment</button>
-            </div>
-          </div>
-        </form>
-        <div class="booking-info-buttons">
-          <span style="color: var(--text-muted); font-weight: 500;">Or reach out directly:</span>
-          <a href="#" class="btn" style="background: var(--secondary); color: var(--white); padding: 10px 28px; font-size: 0.9rem;">Call (919) 555-1234</a>
-          <a href="#" class="btn" style="background: var(--primary); color: var(--white); padding: 10px 28px; font-size: 0.9rem;">Email Us</a>
-        </div>
-      </div>
-    </div>
-  </section>
-
-  <!-- ===== CTA ===== -->
-  <section class="cta-section" id="contact">
-    <div class="container">
-      <h2>Your journey to better movement starts here</h2>
-      <p>
-        Whether you're recovering from an injury or looking to improve your quality of life,
-        our team is ready to help. Book your appointment today.
-      </p>
-      <a href="#booking" class="btn btn-outline btn-large" style="border-color:var(--white);">Book Now</a>
-    </div>
-  </section>
+  </div>
 
   <!-- ===== FOOTER ===== -->
   <footer>
@@ -1395,12 +1427,12 @@
         <div class="footer-col">
           <h5>Quick Links</h5>
           <ul>
-            <li><a href="#about">About</a></li>
-            <li><a href="#conditions">Conditions</a></li>
-            <li><a href="#services">Services</a></li>
-            <li><a href="#testimonials">Testimonials</a></li>
-            <li><a href="#hours">Hours</a></li>
-            <li><a href="#booking">Book Now</a></li>
+            <li><a href="#about" onclick="closeDetail(); return true;">About</a></li>
+            <li><a href="#conditions" onclick="closeDetail(); return true;">Conditions</a></li>
+            <li><a href="#services" onclick="closeDetail(); return true;">Services</a></li>
+            <li><a href="#testimonials" onclick="closeDetail(); return true;">Testimonials</a></li>
+            <li><a href="#hours" onclick="closeDetail(); return true;">Hours</a></li>
+            <li><a href="#booking" onclick="closeDetail(); return true;">Book Now</a></li>
           </ul>
         </div>
         <div class="footer-col">
@@ -1421,6 +1453,299 @@
 
   <!-- ===== SCRIPTS ===== -->
   <script>
+    // ----- DATA -----
+    const conditionsData = [
+      {
+        id: 'neck-back',
+        title: 'Neck & Back Pain',
+        image: 'assets/relaxing-massage-therapy-for-health-and-wellness-2026-03-10-02-04-06-utc.jpg',
+        shortDesc: 'Comprehensive relief for acute and chronic spinal issues using manual therapy, McKenzie Method, and targeted exercises.',
+        fullDesc: `
+          <p>Neck and back pain are among the most common reasons people seek physical therapy. Whether your pain stems from poor posture, a sudden injury, or a degenerative condition, our therapists are here to help you find lasting relief.</p>
+          <p>We begin with a thorough evaluation to identify the root cause of your discomfort. From there, we craft a personalized treatment plan that may include:</p>
+          <ul>
+            <li><strong>Manual Therapy:</strong> Hands-on techniques to mobilize joints and soft tissues.</li>
+            <li><strong>McKenzie Method:</strong> A specialized approach to centralize and reduce pain.</li>
+            <li><strong>Targeted Exercise:</strong> Strengthening and stabilizing the muscles that support your spine.</li>
+            <li><strong>Posture & Ergonomic Training:</strong> Practical strategies to prevent recurrence.</li>
+          </ul>
+          <p>Our goal is to not only eliminate your pain but also to equip you with the tools to maintain a healthy, pain-free spine for years to come.</p>
+        `
+      },
+      {
+        id: 'sports',
+        title: 'Sports Injuries',
+        image: 'assets/sports-pain-and-leg-injury-by-woman-hockey-player-2026-03-25-06-56-42-utc 1.png',
+        shortDesc: 'Sport-specific rehab to help you return to the field, court, or track stronger and more resilient than before.',
+        fullDesc: `
+          <p>From weekend warriors to competitive athletes, we understand the frustration of being sidelined by an injury. Our sports rehabilitation program is designed to get you back to the activities you love — safely and effectively.</p>
+          <p>We treat a wide range of sports-related injuries, including:</p>
+          <ul>
+            <li>ACL, MCL, and other ligament injuries</li>
+            <li>Rotator cuff and shoulder impingement</li>
+            <li>Ankle sprains and Achilles tendonitis</li>
+            <li>Patellofemoral pain and meniscus tears</li>
+            <li>Stress fractures and muscle strains</li>
+          </ul>
+          <p>Our approach combines evidence-based rehabilitation with sport-specific training to ensure you return to competition with confidence and reduced risk of re-injury.</p>
+        `
+      },
+      {
+        id: 'post-op',
+        title: 'Post-Operative Care',
+        image: 'assets/recovering-asian-male-patient-wearing-arm-sling-s-2026-01-05-00-15-56-utc 1.png',
+        shortDesc: 'Guided rehabilitation after surgery to restore strength, mobility, and confidence in your recovery.',
+        fullDesc: `
+          <p>Recovering from surgery requires a careful, guided approach. Our post-operative rehabilitation program is tailored to your specific procedure and recovery timeline, helping you regain function as safely and efficiently as possible.</p>
+          <p>We work closely with your surgeon to ensure a seamless transition from the operating room to full recovery. Our focus areas include:</p>
+          <ul>
+            <li>Restoring range of motion and flexibility</li>
+            <li>Rebuilding strength around the surgical site</li>
+            <li>Managing pain and swelling</li>
+            <li>Gradually returning to daily activities and work</li>
+            <li>Preventing complications and re-injury</li>
+          </ul>
+          <p>We're here to support you every step of the way, providing the encouragement and expertise you need to achieve the best possible outcome.</p>
+        `
+      },
+      {
+        id: 'pelvic',
+        title: 'Pelvic Floor',
+        image: 'assets/woman-sitting-holding-stomach-indoors-with-cream-c-2026-03-25-04-33-55-utc 1.png',
+        shortDesc: 'Specialized care for pelvic health concerns including incontinence, pelvic pain, and pre/postnatal support.',
+        fullDesc: `
+          <p>Pelvic floor dysfunction can affect anyone, and it can be a deeply personal and frustrating experience. Our compassionate, specialized therapists provide a safe and supportive environment to address your concerns.</p>
+          <p>We treat a variety of pelvic health issues, including:</p>
+          <ul>
+            <li>Urinary and fecal incontinence</li>
+            <li>Pelvic pain and vulvodynia</li>
+            <li>Prenatal and postpartum pelvic support</li>
+            <li>Pelvic organ prolapse</li>
+            <li>Painful intercourse (dyspareunia)</li>
+          </ul>
+          <p>Through a combination of manual therapy, biofeedback, and individualized exercise programs, we help you regain control, reduce pain, and improve your quality of life.</p>
+        `
+      },
+      {
+        id: 'vertigo',
+        title: 'Vertigo & Balance',
+        image: 'assets/bare-feet-on-wooden-floor-by-chair-legs-2026-03-19-09-28-12-utc 1.png',
+        shortDesc: 'Vestibular therapy to reduce dizziness, improve stability, and help you move confidently again.',
+        fullDesc: `
+          <p>Dizziness and balance issues can be debilitating, affecting every aspect of your daily life. Our vestibular rehabilitation program is designed to identify the underlying cause of your symptoms and provide effective, lasting relief.</p>
+          <p>We specialize in treating conditions such as:</p>
+          <ul>
+            <li>Benign Paroxysmal Positional Vertigo (BPPV)</li>
+            <li>Vestibular neuritis and labyrinthitis</li>
+            <li>Meniere's disease</li>
+            <li>Post-concussion dizziness</li>
+            <li>Age-related balance decline</li>
+          </ul>
+          <p>Using canalith repositioning maneuvers, gaze stabilization exercises, and balance training, we help you reduce dizziness, improve stability, and regain confidence in your movements.</p>
+        `
+      },
+      {
+        id: 'parkinsons',
+        title: "Parkinson's Disease",
+        image: 'assets/senior-woman-walks-with-support-in-hospital-2026-03-16-02-45-48-utc 1.png',
+        shortDesc: 'LSVT BIG®-certified therapy designed to improve movement, balance, and overall quality of life.',
+        fullDesc: `
+          <p>Parkinson's Disease presents unique challenges, but with the right therapy, you can maintain and even improve your mobility and independence. Our therapists are certified in LSVT BIG®, a highly effective, evidence-based treatment protocol specifically designed for Parkinson's.</p>
+          <p>LSVT BIG® focuses on:</p>
+          <ul>
+            <li>Amplifying movement amplitude (making movements bigger)</li>
+            <li>Improving balance and coordination</li>
+            <li>Enhancing walking speed and stride length</li>
+            <li>Reducing fall risk</li>
+            <li>Improving overall quality of life and functional independence</li>
+          </ul>
+          <p>We are passionate about helping our patients with Parkinson's live their best lives, and we celebrate every gain, no matter how small.</p>
+        `
+      },
+      {
+        id: 'dry-needling',
+        title: 'Dry Needling',
+        image: 'assets/acupuncture-treatment-with-fine-needles-for-therap-2026-01-09-08-28-14-utc 1.png',
+        shortDesc: 'Skilled intervention using thin filiform needles to target myofascial trigger points and reduce pain.',
+        fullDesc: `
+          <p>Dry needling is a modern, evidence-based treatment technique that uses thin, solid filiform needles to target myofascial trigger points — tight, irritable bands of muscle that cause pain and dysfunction.</p>
+          <p>Unlike acupuncture, which is based on traditional Chinese medicine, dry needling is grounded in Western medicine and neuroanatomy. It is effective for a wide range of conditions, including:</p>
+          <ul>
+            <li>Muscle tension and spasms</li>
+            <li>Myofascial pain syndrome</li>
+            <li>Headaches and migraines</li>
+            <li>Tendinopathies and repetitive strain injuries</li>
+            <li>Joint pain and stiffness</li>
+          </ul>
+          <p>Our therapists are skilled in this technique and use it as part of a comprehensive treatment plan to provide rapid pain relief and improve function.</p>
+        `
+      },
+      {
+        id: 'cupping',
+        title: 'Cupping',
+        image: 'assets/cupping-therapy-session-for-wellbeing-and-relaxati-2026-01-05-22-54-16-utc 1.png',
+        shortDesc: 'Hand-pump assisted cupping to create local suction, helping relieve myofascial pain and improve circulation.',
+        fullDesc: `
+          <p>Cupping therapy is an ancient healing technique that has gained modern recognition for its effectiveness in relieving muscle pain, reducing inflammation, and promoting relaxation.</p>
+          <p>Our therapists use hand-pump assisted suction cups to create a vacuum effect on the skin and underlying tissues. This approach offers several benefits:</p>
+          <ul>
+            <li>Increases blood flow and circulation to the affected area</li>
+            <li>Relieves myofascial tension and trigger points</li>
+            <li>Reduces muscle stiffness and soreness</li>
+            <li>Promotes healing by drawing oxygen and nutrients to the tissues</li>
+            <li>Enhances overall relaxation and well-being</li>
+          </ul>
+          <p>Cupping is often used in conjunction with other therapies such as manual therapy and exercise to accelerate your recovery.</p>
+        `
+      },
+      {
+        id: 'womens-health',
+        title: "Women's Health",
+        image: 'assets/woman-reclining-therapist-s-hand-on-chair-arm-2026-03-05-11-52-43-utc 1.png',
+        shortDesc: 'Pelvic pain, urinary incontinence, prenatal & postpartum care, osteoporosis, and fibromyalgia.',
+        fullDesc: `
+          <p>Women experience unique physical challenges throughout their lives. Our women's health physical therapy program addresses these specific needs with expertise and compassion.</p>
+          <p>We provide specialized care for a wide range of conditions, including:</p>
+          <ul>
+            <li>Pelvic pain and vulvodynia</li>
+            <li>Urinary and fecal incontinence</li>
+            <li>Prenatal and postpartum musculoskeletal pain</li>
+            <li>Diastasis recti and pelvic organ prolapse</li>
+            <li>Osteoporosis and fibromyalgia</li>
+          </ul>
+          <p>We empower you with the knowledge and tools to manage your condition, improve your function, and enjoy a better quality of life at every stage.</p>
+        `
+      },
+      {
+        id: 'vestibular',
+        title: 'Vestibular Rehab',
+        image: 'assets/young-female-doing-exercises-in-fitness-clinic-2026-03-24-08-43-11-utc 1.png',
+        shortDesc: 'Balance concerns, dizziness, BPPV, motion sensitivity, post-concussion, and more.',
+        fullDesc: `
+          <p>Vestibular rehabilitation is a specialized form of therapy that focuses on the inner ear and brain's ability to process balance and spatial orientation.</p>
+          <p>Our program is designed to help patients with a variety of vestibular disorders, including:</p>
+          <ul>
+            <li>Benign Paroxysmal Positional Vertigo (BPPV)</li>
+            <li>Vestibular hypofunction and neuritis</li>
+            <li>Motion sensitivity and dizziness</li>
+            <li>Post-concussion syndrome</li>
+            <li>Age-related balance issues</li>
+          </ul>
+          <p>Through targeted exercises, habituation training, and manual techniques, we help you reduce symptoms, improve balance, and return to your daily activities with confidence.</p>
+        `
+      }
+    ];
+
+    // ----- RENDER CONDITION CARDS -----
+    const grid = document.getElementById('conditionsGrid');
+    conditionsData.forEach(cond => {
+      const card = document.createElement('div');
+      card.className = 'condition-card';
+      card.setAttribute('data-id', cond.id);
+      card.innerHTML = `
+        <img src="${cond.image}" alt="${cond.title}" />
+        <div class="condition-body">
+          <h4>${cond.title}</h4>
+          <p>${cond.shortDesc}</p>
+          <a href="#condition-${cond.id}" class="btn-sm">Get Relief</a>
+        </div>
+      `;
+      grid.appendChild(card);
+    });
+
+    // ----- ROUTING / NAVIGATION -----
+    function showDetail(conditionId) {
+      const cond = conditionsData.find(c => c.id === conditionId);
+      if (!cond) return;
+
+      // Populate detail page
+      document.getElementById('detailTitle').textContent = cond.title;
+      document.getElementById('detailBreadcrumb').textContent = cond.title;
+      document.getElementById('detailHero').style.backgroundImage = `linear-gradient(rgba(11, 59, 92, 0.65), rgba(11, 59, 92, 0.75)), url('${cond.image}')`;
+      document.getElementById('detailBody').innerHTML = cond.fullDesc;
+
+      // Show detail, hide main
+      document.getElementById('main-content').style.display = 'none';
+      document.getElementById('detail-page').style.display = 'block';
+
+      // Scroll to top of detail page
+      window.scrollTo(0, 0);
+      // Update URL hash without triggering another scroll
+      if (history.pushState) {
+        history.pushState(null, null, `#condition-${cond.id}`);
+      }
+    }
+
+    function closeDetail() {
+      document.getElementById('main-content').style.display = 'block';
+      document.getElementById('detail-page').style.display = 'none';
+      if (history.pushState) {
+        history.pushState(null, null, ' ');
+      }
+      // If there was a hash for conditions, go back to it
+      window.location.hash = '#conditions';
+    }
+
+    // Handle hash changes (back/forward buttons)
+    function handleHash() {
+      const hash = window.location.hash;
+      if (hash.startsWith('#condition-')) {
+        const id = hash.replace('#condition-', '');
+        const cond = conditionsData.find(c => c.id === id);
+        if (cond) {
+          // If main content is hidden, just update, else show
+          if (document.getElementById('main-content').style.display !== 'none') {
+            showDetail(id);
+          } else {
+            // Already in detail, just update content (maybe back/forward within detail? but we only have one level)
+            // Re-populate to be safe
+            const cond = conditionsData.find(c => c.id === id);
+            if (cond) {
+              document.getElementById('detailTitle').textContent = cond.title;
+              document.getElementById('detailBreadcrumb').textContent = cond.title;
+              document.getElementById('detailHero').style.backgroundImage = `linear-gradient(rgba(11, 59, 92, 0.65), rgba(11, 59, 92, 0.75)), url('${cond.image}')`;
+              document.getElementById('detailBody').innerHTML = cond.fullDesc;
+            }
+          }
+        }
+      } else if (hash === '' || hash === '#' || hash.includes('conditions')) {
+        // If detail is open, close it
+        if (document.getElementById('detail-page').style.display === 'block') {
+          closeDetail();
+        }
+      }
+    }
+
+    // Event listeners for cards (delegated)
+    document.getElementById('conditionsGrid').addEventListener('click', function(e) {
+      const target = e.target.closest('.condition-card');
+      if (target) {
+        const id = target.getAttribute('data-id');
+        if (id) {
+          e.preventDefault();
+          showDetail(id);
+        }
+      }
+      // If the click was on the "Get Relief" button inside the card, it will bubble up and trigger the card click.
+      // Prevent double navigation.
+    });
+
+    // Listen for hash changes
+    window.addEventListener('hashchange', handleHash);
+
+    // Initial check on page load
+    window.addEventListener('DOMContentLoaded', function() {
+      const hash = window.location.hash;
+      if (hash.startsWith('#condition-')) {
+        const id = hash.replace('#condition-', '');
+        const cond = conditionsData.find(c => c.id === id);
+        if (cond) {
+          showDetail(id);
+        }
+      }
+    });
+
+    // Hamburger
     const hamburger = document.getElementById('hamburger');
     const nav = document.getElementById('nav');
     hamburger.addEventListener('click', () => {
@@ -1432,6 +1757,7 @@
       });
     });
 
+    // Mobile dropdown
     const dropdown = document.getElementById('conditionsDropdown');
     if (window.innerWidth <= 992) {
       dropdown.addEventListener('click', function(e) {
