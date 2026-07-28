@@ -435,7 +435,7 @@
       color: var(--text-muted);
     }
 
-    /* ----- SERVICES ----- */
+    /* ----- SERVICES (Approach) ----- */
     .services-grid {
       display: grid;
       grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
@@ -1072,25 +1072,28 @@
       </button>
       <nav id="nav">
         <a href="#about">About</a>
+        <!-- "What We Treat" dropdown -->
         <div class="dropdown" id="conditionsDropdown">
           <a href="#conditions">
-            Conditions <i class="fas fa-chevron-down"></i>
+            What We Treat <i class="fas fa-chevron-down"></i>
           </a>
           <ul class="dropdown-menu">
             <li><a href="#conditions">All Conditions</a></li>
-            <li><a href="#condition-neck-back">Neck &amp; Back Pain</a></li>
-            <li><a href="#condition-sports">Sports Injuries</a></li>
-            <li><a href="#condition-post-op">Post-Operative Care</a></li>
+            <li><a href="#condition-knee">Knee Pain</a></li>
+            <li><a href="#condition-neck">Neck Pain</a></li>
+            <li><a href="#condition-ankle">Ankle/Foot Pain</a></li>
             <li><a href="#condition-pelvic">Pelvic Floor</a></li>
-            <li><a href="#condition-vertigo">Vertigo &amp; Balance</a></li>
-            <li><a href="#condition-parkinsons">Parkinson's Disease</a></li>
-            <li><a href="#condition-dry-needling">Dry Needling</a></li>
-            <li><a href="#condition-cupping">Cupping</a></li>
-            <li><a href="#condition-womens-health">Women's Health</a></li>
-            <li><a href="#condition-vestibular">Vestibular Rehab</a></li>
+            <li><a href="#condition-back">Back Pain</a></li>
+            <li><a href="#condition-hip">Hip Pain</a></li>
+            <li><a href="#condition-sports">Sports Injury Treatment</a></li>
+            <li><a href="#condition-shoulder">Shoulder Pain</a></li>
+            <li><a href="#condition-elbow">Elbow/Wrist Pain</a></li>
+            <li><a href="#condition-post-surgical">Post-Surgical Rehab</a></li>
+            <li><a href="#condition-vertigo">Vertigo</a></li>
+            <li><a href="#condition-chronic">Chronic Pain</a></li>
           </ul>
         </div>
-        <a href="#services">Services</a>
+        <a href="#services">Approach</a>
         <a href="#testimonials">Testimonials</a>
         <a href="#hours">Hours</a>
         <a href="#booking" class="nav-cta">Book Now</a>
@@ -1098,13 +1101,13 @@
     </div>
   </header>
 
-  <!-- ===== MAIN CONTENT (hidden when detail is open) ===== -->
+  <!-- ===== MAIN CONTENT ===== -->
   <div id="main-content">
     <!-- HERO -->
     <section class="hero">
       <div class="container hero-grid">
         <div class="hero-content">
-          <h1>Welcome to <i>Village</i> Physical Therapy</h1>
+          <h1>Injury & Pain Treatment<br>in Holly Springs, NC<br><i>Village Physical Therapy</i></h1>
           <p>
             Since 2009, we've been helping Holly Springs residents recover, rebuild,
             and return to the activities they love — with personalized, one-on-one care
@@ -1128,20 +1131,9 @@
         <div class="about-grid">
           <div class="about-text">
             <span class="section-label">About Us</span>
-            <h2 class="section-title">Care that puts <br />you first.</h2>
+            <h2 class="section-title">Physical Therapy Services in Holly Springs</h2>
             <p>
-              At Village Physical Therapy, we believe healing happens best in a
-              <span class="highlight">warm, welcoming environment</span> where you're
-              treated like family. Our licensed physical therapists spend dedicated
-              one-on-one time with every patient, building individualized treatment
-              plans that address your unique goals — not just your diagnosis.
-            </p>
-            <p>
-              Whether you're dealing with neck or back pain, recovering from surgery,
-              training for a sport, or managing a chronic condition like Parkinson's
-              Disease, we offer specialized, evidence-based care — including dry needling,
-              cupping, spinal manipulation, and LSVT BIG® therapy. We've also added
-              <strong>massage therapy</strong> to help you relax and recover even faster.
+              At Village Physical Therapy, we provide personalized care to reduce pain, restore mobility, and help patients return to the activities they enjoy. Whether you're recovering from an injury, managing a chronic condition, or rehabilitating after surgery, our team is here to guide you every step of the way. We proudly serve patients throughout Holly Springs and the surrounding communities with customized treatment plans designed to deliver lasting results.
             </p>
             <a href="#booking" class="btn" style="margin-top:8px;">Get Started</a>
           </div>
@@ -1181,7 +1173,7 @@
       </div>
     </section>
 
-    <!-- CONDITIONS -->
+    <!-- CONDITIONS (What We Treat) -->
     <section id="conditions" style="background:var(--light-bg);">
       <div class="container">
         <div class="text-center">
@@ -1193,7 +1185,7 @@
           </p>
         </div>
         <div class="conditions-grid" id="conditionsGrid">
-          <!-- Cards will be rendered by JavaScript -->
+          <!-- Rendered by JS -->
         </div>
       </div>
     </section>
@@ -1215,7 +1207,7 @@
       </div>
     </section>
 
-    <!-- SERVICES -->
+    <!-- APPROACH -->
     <section id="services" style="background:var(--light-bg);">
       <div class="container">
         <div class="text-center">
@@ -1341,14 +1333,18 @@
                 <label for="service">Service Interested In *</label>
                 <select id="service" class="form-control" required>
                   <option value="">Select a service...</option>
-                  <option>Neck & Back Pain</option>
-                  <option>Post-Operative Care</option>
-                  <option>Sports Injuries</option>
+                  <option>Knee Pain</option>
+                  <option>Neck Pain</option>
+                  <option>Ankle/Foot Pain</option>
                   <option>Pelvic Floor</option>
-                  <option>Vertigo & Balance</option>
-                  <option>Parkinson's Disease</option>
-                  <option>Massage Therapy</option>
-                  <option>General Physical Therapy</option>
+                  <option>Back Pain</option>
+                  <option>Hip Pain</option>
+                  <option>Sports Injury Treatment</option>
+                  <option>Shoulder Pain</option>
+                  <option>Elbow/Wrist Pain</option>
+                  <option>Post-Surgical Rehab</option>
+                  <option>Vertigo</option>
+                  <option>Chronic Pain</option>
                 </select>
               </div>
               <div class="form-group">
@@ -1390,20 +1386,18 @@
     </section>
   </div>
 
-  <!-- ===== DETAIL PAGE (standalone view) ===== -->
+  <!-- ===== DETAIL PAGE ===== -->
   <div id="detail-page">
     <div class="detail-hero" id="detailHero">
       <div class="container">
-        <div class="breadcrumb"><a href="#" onclick="closeDetail(); return false;">Home</a> &gt; <a href="#conditions" onclick="closeDetail(); return false;">Conditions</a> &gt; <span id="detailBreadcrumb">Condition</span></div>
+        <div class="breadcrumb"><a href="#" onclick="closeDetail(); return false;">Home</a> &gt; <a href="#conditions" onclick="closeDetail(); return false;">What We Treat</a> &gt; <span id="detailBreadcrumb">Condition</span></div>
         <h1 id="detailTitle">Condition Name</h1>
       </div>
     </div>
     <div class="container">
       <div class="detail-content" id="detailContent">
         <button class="detail-back-btn" onclick="closeDetail(); return false;"><i class="fas fa-arrow-left"></i> Back to all conditions</button>
-        <div id="detailBody">
-          <!-- populated by JS -->
-        </div>
+        <div id="detailBody"></div>
         <div style="margin-top: 32px;">
           <a href="#booking" class="btn" onclick="closeDetail(); return false;">Book an Appointment</a>
         </div>
@@ -1428,8 +1422,8 @@
           <h5>Quick Links</h5>
           <ul>
             <li><a href="#about" onclick="closeDetail(); return true;">About</a></li>
-            <li><a href="#conditions" onclick="closeDetail(); return true;">Conditions</a></li>
-            <li><a href="#services" onclick="closeDetail(); return true;">Services</a></li>
+            <li><a href="#conditions" onclick="closeDetail(); return true;">What We Treat</a></li>
+            <li><a href="#services" onclick="closeDetail(); return true;">Approach</a></li>
             <li><a href="#testimonials" onclick="closeDetail(); return true;">Testimonials</a></li>
             <li><a href="#hours" onclick="closeDetail(); return true;">Hours</a></li>
             <li><a href="#booking" onclick="closeDetail(); return true;">Book Now</a></li>
@@ -1453,51 +1447,171 @@
 
   <!-- ===== SCRIPTS ===== -->
   <script>
-    // ----- DATA -----
+    // ----- CONDITIONS DATA WITH UPDATED IMAGE PATHS -----
     const conditionsData = [
       {
-        id: 'neck-back',
-        title: 'Neck & Back Pain',
-        image: 'assets/relaxing-massage-therapy-for-health-and-wellness-2026-03-10-02-04-06-utc.jpg',
-        shortDesc: 'Comprehensive relief for acute and chronic spinal issues using manual therapy, McKenzie Method, and targeted exercises.',
+        id: 'knee',
+        title: 'Knee Pain',
+        image: 'assets/knee-pain.png',
+        shortDesc: 'Helping patients recover from ligament injuries, meniscus tears, and chronic knee pain through targeted strengthening and mobility work.',
         fullDesc: `
-          <p>Neck and back pain are among the most common reasons people seek physical therapy. Whether your pain stems from poor posture, a sudden injury, or a degenerative condition, our therapists are here to help you find lasting relief.</p>
-          <p>We begin with a thorough evaluation to identify the root cause of your discomfort. From there, we craft a personalized treatment plan that may include:</p>
+          <p>Knee pain can stem from a variety of causes, including ligament injuries (ACL, MCL), meniscus tears, patellofemoral syndrome, and arthritis. Our comprehensive approach begins with a detailed assessment to pinpoint the exact source of your pain.</p>
+          <p>We develop a personalized treatment plan that may include:</p>
           <ul>
-            <li><strong>Manual Therapy:</strong> Hands-on techniques to mobilize joints and soft tissues.</li>
-            <li><strong>McKenzie Method:</strong> A specialized approach to centralize and reduce pain.</li>
-            <li><strong>Targeted Exercise:</strong> Strengthening and stabilizing the muscles that support your spine.</li>
-            <li><strong>Posture & Ergonomic Training:</strong> Practical strategies to prevent recurrence.</li>
+            <li><strong>Strengthening exercises</strong> to support the knee joint</li>
+            <li><strong>Mobility work</strong> to improve range of motion</li>
+            <li><strong>Manual therapy</strong> to reduce pain and stiffness</li>
+            <li><strong>Functional training</strong> to return to daily activities and sport</li>
           </ul>
-          <p>Our goal is to not only eliminate your pain but also to equip you with the tools to maintain a healthy, pain-free spine for years to come.</p>
+          <p>Our goal is to help you regain strength, stability, and confidence in your knee so you can get back to the activities you love.</p>
+        `
+      },
+      {
+        id: 'neck',
+        title: 'Neck Pain',
+        image: 'assets/neck-pain.png',
+        shortDesc: 'Tackling posture-related pain, muscle strain, and nerve irritation to improve mobility and reduce discomfort.',
+        fullDesc: `
+          <p>Neck pain is often the result of poor posture, muscle strain, or nerve compression. We use a combination of manual therapy, targeted exercises, and ergonomic education to address the root cause of your discomfort.</p>
+          <p>Our treatment may include:</p>
+          <ul>
+            <li><strong>Postural re-education</strong> to reduce strain on the neck</li>
+            <li><strong>Manual therapy</strong> to release tension and improve mobility</li>
+            <li><strong>Strengthening exercises</strong> for the neck and upper back</li>
+            <li><strong>Nerve glide techniques</strong> to reduce irritation</li>
+          </ul>
+          <p>We help you achieve lasting relief and prevent future flare-ups.</p>
+        `
+      },
+      {
+        id: 'ankle',
+        title: 'Ankle/Foot Pain',
+        image: 'assets/ankle-foot-pain.png',
+        shortDesc: 'Care for ankle sprains, plantar fasciitis, and Achilles tendon injuries, helping patients return to pain-free movement.',
+        fullDesc: `
+          <p>Ankle and foot pain can be debilitating, affecting your ability to walk, run, or even stand. Our therapists are skilled in treating common conditions such as ankle sprains, plantar fasciitis, and Achilles tendinopathy.</p>
+          <p>Your plan may include:</p>
+          <ul>
+            <li><strong>Manual therapy</strong> to improve joint mobility and reduce pain</li>
+            <li><strong>Strengthening exercises</strong> for the foot and ankle complex</li>
+            <li><strong>Balance and proprioception training</strong> to prevent re-injury</li>
+            <li><strong>Gait analysis and correction</strong> to optimize walking mechanics</li>
+          </ul>
+          <p>We work with you to restore pain-free movement and get you back on your feet.</p>
+        `
+      },
+      {
+        id: 'pelvic',
+        title: 'Pelvic Floor',
+        image: 'assets/pelvic-floor.png',
+        shortDesc: 'Specialized treatment designed to improve pelvic floor function, reduce discomfort, and help patients regain confidence in their daily activities.',
+        fullDesc: `
+          <p>Pelvic floor dysfunction is a common but often overlooked issue that can affect people of all ages and genders. Our specialized therapists provide a safe, compassionate environment to address your concerns.</p>
+          <p>We treat conditions such as:</p>
+          <ul>
+            <li>Urinary or fecal incontinence</li>
+            <li>Pelvic pain and vulvodynia</li>
+            <li>Prenatal and postpartum pelvic support</li>
+            <li>Pelvic organ prolapse</li>
+            <li>Painful intercourse (dyspareunia)</li>
+          </ul>
+          <p>Using manual therapy, biofeedback, and tailored exercise programs, we help you regain control and improve your quality of life.</p>
+        `
+      },
+      {
+        id: 'back',
+        title: 'Back Pain',
+        image: 'assets/back-pain.png',
+        shortDesc: 'Treatment for conditions such as sciatica, herniated discs, and chronic lower back pain focuses on restoring movement and reducing discomfort.',
+        fullDesc: `
+          <p>Back pain is one of the most common reasons people seek physical therapy. Whether it's acute or chronic, our evidence-based approach targets the underlying causes to provide lasting relief.</p>
+          <p>Your treatment may include:</p>
+          <ul>
+            <li><strong>McKenzie Method</strong> to centralize and reduce pain</li>
+            <li><strong>Manual therapy</strong> to mobilize the spine and soft tissues</li>
+            <li><strong>Core strengthening</strong> to support the back</li>
+            <li><strong>Posture and ergonomic training</strong> to prevent recurrence</li>
+          </ul>
+          <p>We empower you with the tools to maintain a healthy, pain-free back.</p>
+        `
+      },
+      {
+        id: 'hip',
+        title: 'Hip Pain',
+        image: 'assets/hip-pain.png',
+        shortDesc: 'Rehabilitation for hip injuries, bursitis, and mobility issues to restore strength and stability.',
+        fullDesc: `
+          <p>Hip pain can arise from injuries, bursitis, arthritis, or muscle imbalances. Our therapists conduct a thorough evaluation to identify the source of your pain and develop a customized rehabilitation plan.</p>
+          <p>Treatment may involve:</p>
+          <ul>
+            <li><strong>Strengthening exercises</strong> for the hip and surrounding muscles</li>
+            <li><strong>Manual therapy</strong> to improve joint mobility</li>
+            <li><strong>Stretching and flexibility work</strong> to reduce tension</li>
+            <li><strong>Functional training</strong> to improve daily activities and sports performance</li>
+          </ul>
+          <p>We help you regain strength, stability, and confidence in your hip.</p>
         `
       },
       {
         id: 'sports',
-        title: 'Sports Injuries',
-        image: 'assets/sports-pain-and-leg-injury-by-woman-hockey-player-2026-03-25-06-56-42-utc 1.png',
-        shortDesc: 'Sport-specific rehab to help you return to the field, court, or track stronger and more resilient than before.',
+        title: 'Sports Injury Treatment',
+        image: 'assets/sports-pain.png',
+        shortDesc: 'Helping athletes recover from injury, rebuild strength, and safely return to sport through structured rehabilitation programs.',
         fullDesc: `
-          <p>From weekend warriors to competitive athletes, we understand the frustration of being sidelined by an injury. Our sports rehabilitation program is designed to get you back to the activities you love — safely and effectively.</p>
+          <p>Whether you're a weekend warrior or a competitive athlete, our sports injury program is designed to get you back in the game safely and effectively.</p>
           <p>We treat a wide range of sports-related injuries, including:</p>
           <ul>
-            <li>ACL, MCL, and other ligament injuries</li>
-            <li>Rotator cuff and shoulder impingement</li>
+            <li>Ligament sprains and tears (ACL, MCL, etc.)</li>
+            <li>Rotator cuff and shoulder injuries</li>
             <li>Ankle sprains and Achilles tendonitis</li>
-            <li>Patellofemoral pain and meniscus tears</li>
-            <li>Stress fractures and muscle strains</li>
+            <li>Muscle strains and stress fractures</li>
+            <li>Patellofemoral pain and meniscus injuries</li>
           </ul>
           <p>Our approach combines evidence-based rehabilitation with sport-specific training to ensure you return to competition with confidence and reduced risk of re-injury.</p>
         `
       },
       {
-        id: 'post-op',
-        title: 'Post-Operative Care',
-        image: 'assets/recovering-asian-male-patient-wearing-arm-sling-s-2026-01-05-00-15-56-utc 1.png',
-        shortDesc: 'Guided rehabilitation after surgery to restore strength, mobility, and confidence in your recovery.',
+        id: 'shoulder',
+        title: 'Shoulder Pain',
+        image: 'assets/shoulder-pain.png',
+        shortDesc: 'Specialized care for rotator cuff injuries, shoulder impingement, and instability to improve strength and range of motion.',
         fullDesc: `
-          <p>Recovering from surgery requires a careful, guided approach. Our post-operative rehabilitation program is tailored to your specific procedure and recovery timeline, helping you regain function as safely and efficiently as possible.</p>
-          <p>We work closely with your surgeon to ensure a seamless transition from the operating room to full recovery. Our focus areas include:</p>
+          <p>Shoulder pain can significantly impact your quality of life, affecting everything from reaching overhead to sleeping comfortably. Our therapists are experts in diagnosing and treating shoulder conditions.</p>
+          <p>Your treatment plan may include:</p>
+          <ul>
+            <li><strong>Manual therapy</strong> to improve joint mobility and reduce pain</li>
+            <li><strong>Strengthening exercises</strong> for the rotator cuff and scapular stabilizers</li>
+            <li><strong>Range of motion exercises</strong> to restore flexibility</li>
+            <li><strong>Ergonomic and activity modification</strong> to prevent further irritation</li>
+          </ul>
+          <p>We help you regain full shoulder function and get back to your daily activities pain-free.</p>
+        `
+      },
+      {
+        id: 'elbow',
+        title: 'Elbow/Wrist Pain',
+        image: 'assets/wrist-pain.png',
+        shortDesc: 'Treatment for repetitive strain injuries such as tennis elbow, golfer’s elbow, and wrist tendonitis.',
+        fullDesc: `
+          <p>Repetitive strain injuries of the elbow and wrist are common among people who perform repetitive tasks, whether at work, in sports, or during hobbies. Our therapists provide targeted treatment to alleviate pain and prevent recurrence.</p>
+          <p>We treat conditions such as:</p>
+          <ul>
+            <li>Tennis elbow (lateral epicondylitis)</li>
+            <li>Golfer's elbow (medial epicondylitis)</li>
+            <li>Wrist tendonitis and carpal tunnel syndrome</li>
+            <li>De Quervain's tenosynovitis</li>
+          </ul>
+          <p>Treatment includes manual therapy, strengthening exercises, and ergonomic modifications to help you return to your activities without pain.</p>
+        `
+      },
+      {
+        id: 'post-surgical',
+        title: 'Post-Surgical Rehab',
+        image: 'assets/post-op-rehab.png',
+        shortDesc: 'Comprehensive rehabilitation programs designed to support recovery after surgery and restore full function.',
+        fullDesc: `
+          <p>Recovering from surgery requires a carefully guided rehabilitation program to ensure optimal healing and long-term function. Our post-surgical rehab is tailored to your specific procedure and recovery goals.</p>
+          <p>We focus on:</p>
           <ul>
             <li>Restoring range of motion and flexibility</li>
             <li>Rebuilding strength around the surgical site</li>
@@ -1505,35 +1619,17 @@
             <li>Gradually returning to daily activities and work</li>
             <li>Preventing complications and re-injury</li>
           </ul>
-          <p>We're here to support you every step of the way, providing the encouragement and expertise you need to achieve the best possible outcome.</p>
-        `
-      },
-      {
-        id: 'pelvic',
-        title: 'Pelvic Floor',
-        image: 'assets/woman-sitting-holding-stomach-indoors-with-cream-c-2026-03-25-04-33-55-utc 1.png',
-        shortDesc: 'Specialized care for pelvic health concerns including incontinence, pelvic pain, and pre/postnatal support.',
-        fullDesc: `
-          <p>Pelvic floor dysfunction can affect anyone, and it can be a deeply personal and frustrating experience. Our compassionate, specialized therapists provide a safe and supportive environment to address your concerns.</p>
-          <p>We treat a variety of pelvic health issues, including:</p>
-          <ul>
-            <li>Urinary and fecal incontinence</li>
-            <li>Pelvic pain and vulvodynia</li>
-            <li>Prenatal and postpartum pelvic support</li>
-            <li>Pelvic organ prolapse</li>
-            <li>Painful intercourse (dyspareunia)</li>
-          </ul>
-          <p>Through a combination of manual therapy, biofeedback, and individualized exercise programs, we help you regain control, reduce pain, and improve your quality of life.</p>
+          <p>We work closely with your surgeon to provide seamless, coordinated care every step of the way.</p>
         `
       },
       {
         id: 'vertigo',
-        title: 'Vertigo & Balance',
-        image: 'assets/bare-feet-on-wooden-floor-by-chair-legs-2026-03-19-09-28-12-utc 1.png',
-        shortDesc: 'Vestibular therapy to reduce dizziness, improve stability, and help you move confidently again.',
+        title: 'Vertigo',
+        image: 'assets/vertigo.png',
+        shortDesc: 'Targeted therapy to help reduce dizziness, improve balance, and restore confidence during everyday movement and activity.',
         fullDesc: `
-          <p>Dizziness and balance issues can be debilitating, affecting every aspect of your daily life. Our vestibular rehabilitation program is designed to identify the underlying cause of your symptoms and provide effective, lasting relief.</p>
-          <p>We specialize in treating conditions such as:</p>
+          <p>Vertigo and balance disorders can be frightening and disruptive. Our vestibular rehabilitation program is designed to identify the underlying cause of your symptoms and provide effective treatment.</p>
+          <p>We treat conditions such as:</p>
           <ul>
             <li>Benign Paroxysmal Positional Vertigo (BPPV)</li>
             <li>Vestibular neuritis and labyrinthitis</li>
@@ -1541,97 +1637,24 @@
             <li>Post-concussion dizziness</li>
             <li>Age-related balance decline</li>
           </ul>
-          <p>Using canalith repositioning maneuvers, gaze stabilization exercises, and balance training, we help you reduce dizziness, improve stability, and regain confidence in your movements.</p>
+          <p>Using canalith repositioning maneuvers, gaze stabilization exercises, and balance training, we help you reduce dizziness, improve stability, and regain confidence in your movement.</p>
         `
       },
       {
-        id: 'parkinsons',
-        title: "Parkinson's Disease",
-        image: 'assets/senior-woman-walks-with-support-in-hospital-2026-03-16-02-45-48-utc 1.png',
-        shortDesc: 'LSVT BIG®-certified therapy designed to improve movement, balance, and overall quality of life.',
+        id: 'chronic',
+        title: 'Chronic Pain',
+        image: 'assets/chronic-pain.png',
+        shortDesc: 'Personalized care focused on managing long-term pain, improving mobility, and helping patients return to the activities they enjoy.',
         fullDesc: `
-          <p>Parkinson's Disease presents unique challenges, but with the right therapy, you can maintain and even improve your mobility and independence. Our therapists are certified in LSVT BIG®, a highly effective, evidence-based treatment protocol specifically designed for Parkinson's.</p>
-          <p>LSVT BIG® focuses on:</p>
+          <p>Chronic pain affects millions of people and can have a profound impact on physical and emotional well-being. Our therapists take a holistic, patient-centered approach to help you manage your pain and improve your quality of life.</p>
+          <p>We use a combination of:</p>
           <ul>
-            <li>Amplifying movement amplitude (making movements bigger)</li>
-            <li>Improving balance and coordination</li>
-            <li>Enhancing walking speed and stride length</li>
-            <li>Reducing fall risk</li>
-            <li>Improving overall quality of life and functional independence</li>
+            <li>Manual therapy to reduce pain and improve mobility</li>
+            <li>Strengthening and conditioning exercises</li>
+            <li>Neuromuscular re-education</li>
+            <li>Pain education and self-management strategies</li>
           </ul>
-          <p>We are passionate about helping our patients with Parkinson's live their best lives, and we celebrate every gain, no matter how small.</p>
-        `
-      },
-      {
-        id: 'dry-needling',
-        title: 'Dry Needling',
-        image: 'assets/acupuncture-treatment-with-fine-needles-for-therap-2026-01-09-08-28-14-utc 1.png',
-        shortDesc: 'Skilled intervention using thin filiform needles to target myofascial trigger points and reduce pain.',
-        fullDesc: `
-          <p>Dry needling is a modern, evidence-based treatment technique that uses thin, solid filiform needles to target myofascial trigger points — tight, irritable bands of muscle that cause pain and dysfunction.</p>
-          <p>Unlike acupuncture, which is based on traditional Chinese medicine, dry needling is grounded in Western medicine and neuroanatomy. It is effective for a wide range of conditions, including:</p>
-          <ul>
-            <li>Muscle tension and spasms</li>
-            <li>Myofascial pain syndrome</li>
-            <li>Headaches and migraines</li>
-            <li>Tendinopathies and repetitive strain injuries</li>
-            <li>Joint pain and stiffness</li>
-          </ul>
-          <p>Our therapists are skilled in this technique and use it as part of a comprehensive treatment plan to provide rapid pain relief and improve function.</p>
-        `
-      },
-      {
-        id: 'cupping',
-        title: 'Cupping',
-        image: 'assets/cupping-therapy-session-for-wellbeing-and-relaxati-2026-01-05-22-54-16-utc 1.png',
-        shortDesc: 'Hand-pump assisted cupping to create local suction, helping relieve myofascial pain and improve circulation.',
-        fullDesc: `
-          <p>Cupping therapy is an ancient healing technique that has gained modern recognition for its effectiveness in relieving muscle pain, reducing inflammation, and promoting relaxation.</p>
-          <p>Our therapists use hand-pump assisted suction cups to create a vacuum effect on the skin and underlying tissues. This approach offers several benefits:</p>
-          <ul>
-            <li>Increases blood flow and circulation to the affected area</li>
-            <li>Relieves myofascial tension and trigger points</li>
-            <li>Reduces muscle stiffness and soreness</li>
-            <li>Promotes healing by drawing oxygen and nutrients to the tissues</li>
-            <li>Enhances overall relaxation and well-being</li>
-          </ul>
-          <p>Cupping is often used in conjunction with other therapies such as manual therapy and exercise to accelerate your recovery.</p>
-        `
-      },
-      {
-        id: 'womens-health',
-        title: "Women's Health",
-        image: 'assets/woman-reclining-therapist-s-hand-on-chair-arm-2026-03-05-11-52-43-utc 1.png',
-        shortDesc: 'Pelvic pain, urinary incontinence, prenatal & postpartum care, osteoporosis, and fibromyalgia.',
-        fullDesc: `
-          <p>Women experience unique physical challenges throughout their lives. Our women's health physical therapy program addresses these specific needs with expertise and compassion.</p>
-          <p>We provide specialized care for a wide range of conditions, including:</p>
-          <ul>
-            <li>Pelvic pain and vulvodynia</li>
-            <li>Urinary and fecal incontinence</li>
-            <li>Prenatal and postpartum musculoskeletal pain</li>
-            <li>Diastasis recti and pelvic organ prolapse</li>
-            <li>Osteoporosis and fibromyalgia</li>
-          </ul>
-          <p>We empower you with the knowledge and tools to manage your condition, improve your function, and enjoy a better quality of life at every stage.</p>
-        `
-      },
-      {
-        id: 'vestibular',
-        title: 'Vestibular Rehab',
-        image: 'assets/young-female-doing-exercises-in-fitness-clinic-2026-03-24-08-43-11-utc 1.png',
-        shortDesc: 'Balance concerns, dizziness, BPPV, motion sensitivity, post-concussion, and more.',
-        fullDesc: `
-          <p>Vestibular rehabilitation is a specialized form of therapy that focuses on the inner ear and brain's ability to process balance and spatial orientation.</p>
-          <p>Our program is designed to help patients with a variety of vestibular disorders, including:</p>
-          <ul>
-            <li>Benign Paroxysmal Positional Vertigo (BPPV)</li>
-            <li>Vestibular hypofunction and neuritis</li>
-            <li>Motion sensitivity and dizziness</li>
-            <li>Post-concussion syndrome</li>
-            <li>Age-related balance issues</li>
-          </ul>
-          <p>Through targeted exercises, habituation training, and manual techniques, we help you reduce symptoms, improve balance, and return to your daily activities with confidence.</p>
+          <p>We help you build the skills and confidence to manage your pain and return to the activities that matter most to you.</p>
         `
       }
     ];
@@ -1647,30 +1670,23 @@
         <div class="condition-body">
           <h4>${cond.title}</h4>
           <p>${cond.shortDesc}</p>
-          <a href="#condition-${cond.id}" class="btn-sm">Get Relief</a>
+          <a href="#condition-${cond.id}" class="btn-sm">Learn more about ${cond.title}</a>
         </div>
       `;
       grid.appendChild(card);
     });
 
-    // ----- ROUTING / NAVIGATION -----
+    // ----- ROUTING -----
     function showDetail(conditionId) {
       const cond = conditionsData.find(c => c.id === conditionId);
       if (!cond) return;
-
-      // Populate detail page
       document.getElementById('detailTitle').textContent = cond.title;
       document.getElementById('detailBreadcrumb').textContent = cond.title;
       document.getElementById('detailHero').style.backgroundImage = `linear-gradient(rgba(11, 59, 92, 0.65), rgba(11, 59, 92, 0.75)), url('${cond.image}')`;
       document.getElementById('detailBody').innerHTML = cond.fullDesc;
-
-      // Show detail, hide main
       document.getElementById('main-content').style.display = 'none';
       document.getElementById('detail-page').style.display = 'block';
-
-      // Scroll to top of detail page
       window.scrollTo(0, 0);
-      // Update URL hash without triggering another scroll
       if (history.pushState) {
         history.pushState(null, null, `#condition-${cond.id}`);
       }
@@ -1682,41 +1698,32 @@
       if (history.pushState) {
         history.pushState(null, null, ' ');
       }
-      // If there was a hash for conditions, go back to it
       window.location.hash = '#conditions';
     }
 
-    // Handle hash changes (back/forward buttons)
     function handleHash() {
       const hash = window.location.hash;
       if (hash.startsWith('#condition-')) {
         const id = hash.replace('#condition-', '');
         const cond = conditionsData.find(c => c.id === id);
         if (cond) {
-          // If main content is hidden, just update, else show
           if (document.getElementById('main-content').style.display !== 'none') {
             showDetail(id);
           } else {
-            // Already in detail, just update content (maybe back/forward within detail? but we only have one level)
-            // Re-populate to be safe
-            const cond = conditionsData.find(c => c.id === id);
-            if (cond) {
-              document.getElementById('detailTitle').textContent = cond.title;
-              document.getElementById('detailBreadcrumb').textContent = cond.title;
-              document.getElementById('detailHero').style.backgroundImage = `linear-gradient(rgba(11, 59, 92, 0.65), rgba(11, 59, 92, 0.75)), url('${cond.image}')`;
-              document.getElementById('detailBody').innerHTML = cond.fullDesc;
-            }
+            // Update content if already in detail
+            document.getElementById('detailTitle').textContent = cond.title;
+            document.getElementById('detailBreadcrumb').textContent = cond.title;
+            document.getElementById('detailHero').style.backgroundImage = `linear-gradient(rgba(11, 59, 92, 0.65), rgba(11, 59, 92, 0.75)), url('${cond.image}')`;
+            document.getElementById('detailBody').innerHTML = cond.fullDesc;
           }
         }
       } else if (hash === '' || hash === '#' || hash.includes('conditions')) {
-        // If detail is open, close it
         if (document.getElementById('detail-page').style.display === 'block') {
           closeDetail();
         }
       }
     }
 
-    // Event listeners for cards (delegated)
     document.getElementById('conditionsGrid').addEventListener('click', function(e) {
       const target = e.target.closest('.condition-card');
       if (target) {
@@ -1726,22 +1733,15 @@
           showDetail(id);
         }
       }
-      // If the click was on the "Get Relief" button inside the card, it will bubble up and trigger the card click.
-      // Prevent double navigation.
     });
 
-    // Listen for hash changes
     window.addEventListener('hashchange', handleHash);
-
-    // Initial check on page load
     window.addEventListener('DOMContentLoaded', function() {
       const hash = window.location.hash;
       if (hash.startsWith('#condition-')) {
         const id = hash.replace('#condition-', '');
         const cond = conditionsData.find(c => c.id === id);
-        if (cond) {
-          showDetail(id);
-        }
+        if (cond) showDetail(id);
       }
     });
 
