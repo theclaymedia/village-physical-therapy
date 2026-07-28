@@ -11,6 +11,11 @@
   <!-- Font Awesome -->
   <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css" />
   <style>
+    /* ----- GLOBAL SMOOTH SCROLL ----- */
+    html {
+      scroll-behavior: smooth;
+    }
+
     /* ----- RESET & BASE ----- */
     * {
       margin: 0;
@@ -184,6 +189,62 @@
     }
     .nav-cta::after {
       display: none !important;
+    }
+
+    /* Dropdown */
+    .dropdown {
+      position: relative;
+    }
+    .dropdown > a {
+      display: flex;
+      align-items: center;
+      gap: 4px;
+    }
+    .dropdown > a i {
+      font-size: 0.7rem;
+      transition: transform var(--transition);
+    }
+    .dropdown:hover > a i {
+      transform: rotate(180deg);
+    }
+    .dropdown-menu {
+      position: absolute;
+      top: 100%;
+      left: 0;
+      background: var(--white);
+      min-width: 220px;
+      box-shadow: 0 12px 40px rgba(0,0,0,0.10);
+      border-radius: var(--radius);
+      padding: 12px 0;
+      opacity: 0;
+      visibility: hidden;
+      transform: translateY(8px);
+      transition: opacity var(--transition), transform var(--transition), visibility 0.2s;
+      z-index: 10;
+      list-style: none;
+    }
+    .dropdown:hover .dropdown-menu {
+      opacity: 1;
+      visibility: visible;
+      transform: translateY(0);
+    }
+    .dropdown-menu li a {
+      display: block;
+      padding: 8px 24px;
+      font-family: 'Inter', sans-serif;
+      text-transform: none;
+      font-size: 0.9rem;
+      font-weight: 500;
+      color: var(--text-dark);
+      letter-spacing: 0;
+      transition: background 0.15s, color 0.15s;
+    }
+    .dropdown-menu li a:hover {
+      background: var(--light-bg);
+      color: var(--primary);
+    }
+    .dropdown-menu li a::after {
+      display: none;
     }
 
     .hamburger {
@@ -364,7 +425,7 @@
       color: var(--text-muted);
     }
 
-    /* ----- SERVICES ----- */
+    /* ----- SERVICES (original) ----- */
     .services-grid {
       display: grid;
       grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
@@ -399,6 +460,95 @@
       font-size: 1rem;
       color: var(--text-muted);
       line-height: 1.6;
+    }
+
+    /* ----- CONDITIONS (new) ----- */
+    .conditions-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+      gap: 32px;
+      margin-top: 40px;
+    }
+    .condition-card {
+      background: var(--white);
+      border-radius: var(--radius);
+      box-shadow: var(--shadow);
+      overflow: hidden;
+      transition: transform var(--transition), box-shadow var(--transition);
+    }
+    .condition-card:hover {
+      transform: translateY(-6px);
+      box-shadow: 0 16px 40px rgba(0, 0, 0, 0.08);
+    }
+    .condition-card img {
+      width: 100%;
+      height: 200px;
+      object-fit: cover;
+      background: #e2e8f0;
+    }
+    .condition-card .condition-body {
+      padding: 24px 28px 28px;
+    }
+    .condition-card h4 {
+      font-size: 1.25rem;
+      font-weight: 700;
+      color: var(--primary);
+      margin-bottom: 8px;
+      letter-spacing: 0.02em;
+    }
+    .condition-card p {
+      font-size: 0.95rem;
+      color: var(--text-muted);
+      line-height: 1.6;
+      margin-bottom: 16px;
+    }
+    .condition-card .btn-sm {
+      padding: 8px 20px;
+      font-size: 0.85rem;
+      border-radius: 50px;
+      background: var(--secondary);
+      color: var(--white);
+      border: none;
+      cursor: pointer;
+      transition: background var(--transition);
+      font-family: 'Cinzel', serif;
+      font-weight: 600;
+      letter-spacing: 0.02em;
+    }
+    .condition-card .btn-sm:hover {
+      background: var(--secondary-light);
+    }
+
+    /* ----- VIDEO SECTION ----- */
+    .video-section {
+      background: var(--primary);
+      color: var(--white);
+      padding: 80px 0;
+    }
+    .video-section .section-title {
+      color: var(--white);
+    }
+    .video-section .section-sub {
+      color: rgba(255,255,255,0.8);
+    }
+    .video-wrapper {
+      max-width: 900px;
+      margin: 32px auto 0;
+      border-radius: var(--radius);
+      overflow: hidden;
+      box-shadow: 0 20px 60px rgba(0,0,0,0.3);
+      background: #000;
+      aspect-ratio: 16 / 9;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      position: relative;
+    }
+    .video-wrapper video {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
     }
 
     /* ----- TESTIMONIALS ----- */
@@ -449,16 +599,16 @@
     /* ----- HOURS SECTION ----- */
     .hours-grid {
       display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+      grid-template-columns: repeat(6, 1fr);
       gap: 20px;
       margin-top: 30px;
-      max-width: 800px;
+      max-width: 900px;
       margin-left: auto;
       margin-right: auto;
     }
     .hour-item {
       background: var(--white);
-      padding: 20px 16px;
+      padding: 20px 12px;
       border-radius: var(--radius);
       box-shadow: var(--shadow);
       text-align: center;
@@ -479,6 +629,16 @@
       color: var(--text-muted);
       font-size: 1rem;
       font-weight: 500;
+    }
+    .hour-item:last-child {
+      background: var(--primary);
+      color: var(--white);
+    }
+    .hour-item:last-child .day {
+      color: var(--white);
+    }
+    .hour-item:last-child .time {
+      color: rgba(255,255,255,0.8);
     }
 
     /* ----- BOOKING FORM ----- */
@@ -657,8 +817,25 @@
       .logo-img {
         height: 90px;
       }
+      .dropdown-menu {
+        position: static;
+        box-shadow: none;
+        padding: 8px 0 0 16px;
+        opacity: 1;
+        visibility: visible;
+        transform: none;
+        background: transparent;
+        display: none;
+      }
+      .dropdown.open .dropdown-menu {
+        display: block;
+      }
+      .dropdown > a i {
+        display: none;
+      }
       .hours-grid {
         grid-template-columns: repeat(3, 1fr);
+        max-width: 600px;
       }
     }
 
@@ -727,8 +904,12 @@
         flex-direction: column;
         align-items: center;
       }
+      .dropdown-menu {
+        padding-left: 12px;
+      }
       .hours-grid {
         grid-template-columns: repeat(2, 1fr);
+        max-width: 400px;
       }
     }
 
@@ -758,12 +939,16 @@
       .logo-img {
         height: 60px;
       }
+      .conditions-grid {
+        grid-template-columns: 1fr;
+      }
       .hours-grid {
         grid-template-columns: 1fr 1fr;
         gap: 12px;
+        max-width: 300px;
       }
       .hour-item {
-        padding: 16px 12px;
+        padding: 16px 8px;
       }
     }
   </style>
@@ -781,6 +966,24 @@
       </button>
       <nav id="nav">
         <a href="#about">About</a>
+        <div class="dropdown" id="conditionsDropdown">
+          <a href="#conditions">
+            Conditions <i class="fas fa-chevron-down"></i>
+          </a>
+          <ul class="dropdown-menu">
+            <li><a href="#conditions">All Conditions</a></li>
+            <li><a href="#condition-neck-back">Neck &amp; Back Pain</a></li>
+            <li><a href="#condition-sports">Sports Injuries</a></li>
+            <li><a href="#condition-post-op">Post-Operative Care</a></li>
+            <li><a href="#condition-pelvic">Pelvic Floor</a></li>
+            <li><a href="#condition-vertigo">Vertigo &amp; Balance</a></li>
+            <li><a href="#condition-parkinsons">Parkinson's Disease</a></li>
+            <li><a href="#condition-dry-needling">Dry Needling</a></li>
+            <li><a href="#condition-cupping">Cupping</a></li>
+            <li><a href="#condition-womens-health">Women's Health</a></li>
+            <li><a href="#condition-vestibular">Vestibular Rehab</a></li>
+          </ul>
+        </div>
         <a href="#services">Services</a>
         <a href="#testimonials">Testimonials</a>
         <a href="#hours">Hours</a>
@@ -795,12 +998,13 @@
       <div class="hero-content">
         <h1>Welcome to <i>Village</i> Physical Therapy</h1>
         <p>
-          Established in 2009, we provide comprehensive rehabilitation and empower patients
-          to return to their active lifestyle and sport. Nestled in the heart of Holly Springs.
+          Since 2009, we've been helping Holly Springs residents recover, rebuild,
+          and return to the activities they love — with personalized, one-on-one care
+          from licensed therapists who truly listen.
         </p>
         <div class="hero-badges">
-          <span><i class="fas fa-star"></i> Top Practice in Holly Springs</span>
-          <span><i class="fas fa-clock"></i> Early morning &amp; evening slots</span>
+          <span><i class="fas fa-star"></i> Top-Rated PT in Holly Springs</span>
+          <span><i class="fas fa-clock"></i> Early morning &amp; evening appointments</span>
           <span><i class="fas fa-user-md"></i> Licensed PTs, one-on-one care</span>
         </div>
         <div style="margin-top:36px;">
@@ -818,25 +1022,26 @@
           <span class="section-label">About Us</span>
           <h2 class="section-title">Care that puts <br />you first.</h2>
           <p>
-            We provide a <span class="highlight">warm and welcoming environment</span>
-            where licensed physical therapists prioritize one-on-one sessions and
-            craft individualized treatment plans tailored to each patient's unique needs.
+            At Village Physical Therapy, we believe healing happens best in a
+            <span class="highlight">warm, welcoming environment</span> where you're
+            treated like family. Our licensed physical therapists spend dedicated
+            one-on-one time with every patient, building individualized treatment
+            plans that address your unique goals — not just your diagnosis.
           </p>
           <p>
-            From neck and back pain, post-operative care, and sports injuries to
-            pelvic floor concerns, vertigo, and Parkinson's Disease (LSVT BIG-certified),
-            we offer specialized care and cutting-edge therapies like dry needling,
-            cupping, and spinal adjustments.
+            Whether you're dealing with neck or back pain, recovering from surgery,
+            training for a sport, or managing a chronic condition like Parkinson's
+            Disease, we offer specialized, evidence-based care — including dry needling,
+            cupping, spinal manipulation, and LSVT BIG® therapy. We've also added
+            <strong>massage therapy</strong> to help you relax and recover even faster.
           </p>
-          <p><strong>Now offering massage therapy!</strong></p>
           <a href="#booking" class="btn" style="margin-top:8px;">Get Started</a>
         </div>
         <div class="about-image">
-          <img src="https://images.unsplash.com/photo-1582750433449-648ed127bb54?w=600&h=450&fit=crop&crop=center&auto=format" alt="Physical therapy session" />
+          <img src="assets/Physical-therapy-practice-Holly-springs-NC.jpg" alt="Village Physical Therapy team in action" />
         </div>
       </div>
 
-      <!-- Standard -->
       <div style="margin-top:60px;">
         <div class="text-center">
           <span class="section-label">The Village Standard</span>
@@ -868,44 +1073,157 @@
     </div>
   </section>
 
+  <!-- ===== CONDITIONS ===== -->
+  <section id="conditions" style="background:var(--light-bg);">
+    <div class="container">
+      <div class="text-center">
+        <span class="section-label">What We Treat</span>
+        <h2 class="section-title">Conditions we help you overcome</h2>
+        <p class="section-sub mx-auto">
+          Whether you're searching for relief from a specific injury or a chronic condition,
+          our team uses proven techniques to get you back to feeling your best.
+        </p>
+      </div>
+      <div class="conditions-grid">
+        <div class="condition-card" id="condition-neck-back">
+          <img src="assets/relaxing-massage-therapy-for-health-and-wellness-2026-03-10-02-04-06-utc.jpg" alt="Therapist treating neck and back pain" />
+          <div class="condition-body">
+            <h4>Neck &amp; Back Pain</h4>
+            <p>Comprehensive relief for acute and chronic spinal issues using manual therapy, McKenzie Method, and targeted exercises.</p>
+            <a href="#booking" class="btn-sm">Get Relief</a>
+          </div>
+        </div>
+        <div class="condition-card" id="condition-sports">
+          <img src="assets/sports-pain-and-leg-injury-by-woman-hockey-player-2026-03-25-06-56-42-utc 1.png" alt="Athlete receiving sports injury rehabilitation" />
+          <div class="condition-body">
+            <h4>Sports Injuries</h4>
+            <p>Sport-specific rehab to help you return to the field, court, or track stronger and more resilient than before.</p>
+            <a href="#booking" class="btn-sm">Get Relief</a>
+          </div>
+        </div>
+        <div class="condition-card" id="condition-post-op">
+          <img src="assets/recovering-asian-male-patient-wearing-arm-sling-s-2026-01-05-00-15-56-utc 1.png" alt="Patient in post-operative rehabilitation" />
+          <div class="condition-body">
+            <h4>Post-Operative Care</h4>
+            <p>Guided rehabilitation after surgery to restore strength, mobility, and confidence in your recovery.</p>
+            <a href="#booking" class="btn-sm">Get Relief</a>
+          </div>
+        </div>
+        <div class="condition-card" id="condition-pelvic">
+          <img src="assets/woman-sitting-holding-stomach-indoors-with-cream-c-2026-03-25-04-33-55-utc 1.png" alt="Pelvic floor therapy session" />
+          <div class="condition-body">
+            <h4>Pelvic Floor</h4>
+            <p>Specialized care for pelvic health concerns including incontinence, pelvic pain, and pre/postnatal support.</p>
+            <a href="#booking" class="btn-sm">Get Relief</a>
+          </div>
+        </div>
+        <div class="condition-card" id="condition-vertigo">
+          <img src="assets/bare-feet-on-wooden-floor-by-chair-legs-2026-03-19-09-28-12-utc 1.png" alt="Vestibular therapy for vertigo and balance" />
+          <div class="condition-body">
+            <h4>Vertigo &amp; Balance</h4>
+            <p>Vestibular therapy to reduce dizziness, improve stability, and help you move confidently again.</p>
+            <a href="#booking" class="btn-sm">Get Relief</a>
+          </div>
+        </div>
+        <div class="condition-card" id="condition-parkinsons">
+          <img src="assets/senior-woman-walks-with-support-in-hospital-2026-03-16-02-45-48-utc 1.png" alt="LSVT BIG therapy for Parkinson's Disease" />
+          <div class="condition-body">
+            <h4>Parkinson's Disease</h4>
+            <p>LSVT BIG®-certified therapy designed to improve movement, balance, and overall quality of life.</p>
+            <a href="#booking" class="btn-sm">Get Relief</a>
+          </div>
+        </div>
+        <div class="condition-card" id="condition-dry-needling">
+          <img src="assets/acupuncture-treatment-with-fine-needles-for-therap-2026-01-09-08-28-14-utc 1.png" alt="Dry needling treatment" />
+          <div class="condition-body">
+            <h4>Dry Needling</h4>
+            <p>Skilled intervention using thin filiform needles to target myofascial trigger points and reduce pain.</p>
+            <a href="#booking" class="btn-sm">Get Relief</a>
+          </div>
+        </div>
+        <div class="condition-card" id="condition-cupping">
+          <img src="assets/cupping-therapy-session-for-wellbeing-and-relaxati-2026-01-05-22-54-16-utc 1.png" alt="Cupping therapy" />
+          <div class="condition-body">
+            <h4>Cupping</h4>
+            <p>Hand-pump assisted cupping to create local suction, helping relieve myofascial pain and improve circulation.</p>
+            <a href="#booking" class="btn-sm">Get Relief</a>
+          </div>
+        </div>
+        <div class="condition-card" id="condition-womens-health">
+          <img src="assets/woman-reclining-therapist-s-hand-on-chair-arm-2026-03-05-11-52-43-utc 1.png" alt="Women's health physical therapy" />
+          <div class="condition-body">
+            <h4>Women's Health</h4>
+            <p>Pelvic pain, urinary incontinence, prenatal &amp; postpartum care, osteoporosis, and fibromyalgia.</p>
+            <a href="#booking" class="btn-sm">Get Relief</a>
+          </div>
+        </div>
+        <div class="condition-card" id="condition-vestibular">
+          <img src="assets/young-female-doing-exercises-in-fitness-clinic-2026-03-24-08-43-11-utc 1.png" alt="Vestibular rehabilitation" />
+          <div class="condition-body">
+            <h4>Vestibular Rehab</h4>
+            <p>Balance concerns, dizziness, BPPV, motion sensitivity, post-concussion, and more.</p>
+            <a href="#booking" class="btn-sm">Get Relief</a>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== VIDEO SECTION (UPDATED with MP4) ===== -->
+  <section class="video-section">
+    <div class="container">
+      <div class="text-center">
+        <span class="section-label" style="background:rgba(255,255,255,0.15); color:var(--white);">See the Difference</span>
+        <h2 class="section-title">Watch how we help patients move better</h2>
+        <p class="section-sub mx-auto">Get a glimpse of our clinic, our team, and the hands-on care that sets Village PT apart.</p>
+      </div>
+      <div class="video-wrapper">
+        <video controls autoplay muted loop playsinline poster="img-placehold.png">
+          <source src="assets/physiotherapist-working-with-elderly-patient-in-cl-2025-12-17-10-09-53-utc.mp4" type="video/mp4">
+          Your browser does not support the video tag.
+        </video>
+      </div>
+    </div>
+  </section>
+
   <!-- ===== SERVICES ===== -->
   <section id="services" style="background:var(--light-bg);">
     <div class="container">
       <div class="text-center">
-        <span class="section-label">What We Treat</span>
-        <h2 class="section-title">Specialized care for every stage of recovery</h2>
-        <p class="section-sub mx-auto">From sports injuries to chronic conditions, we're here to help you move better and feel stronger.</p>
+        <span class="section-label">Our Approach</span>
+        <h2 class="section-title">Evidence-based techniques for real results</h2>
+        <p class="section-sub mx-auto">We combine proven manual therapies with cutting-edge modalities to address the root cause of your pain.</p>
       </div>
       <div class="services-grid">
         <div class="service-card">
-          <i class="fas fa-spine"></i>
-          <h4>Neck &amp; Back Pain</h4>
-          <p>Comprehensive relief for acute and chronic spinal issues.</p>
+          <i class="fas fa-hands"></i>
+          <h4>Manual Therapy</h4>
+          <p>Mulligan Concept, McKenzie Method, Maitland Concept — hands-on techniques to restore mobility and reduce pain.</p>
         </div>
         <div class="service-card">
-          <i class="fas fa-bone"></i>
-          <h4>Post-Operative Care</h4>
-          <p>Guided rehabilitation after surgery to restore function.</p>
+          <i class="fas fa-syringe"></i>
+          <h4>Dry Needling</h4>
+          <p>Targeted trigger point therapy using thin filiform needles to release muscle tension and alleviate pain.</p>
         </div>
         <div class="service-card">
-          <i class="fas fa-running"></i>
-          <h4>Sports Injuries</h4>
-          <p>Return to sport stronger with sport-specific rehab.</p>
+          <i class="fas fa-glass-whiskey"></i>
+          <h4>Cupping</h4>
+          <p>Hand-pump assisted suction cups to treat myofascial pain, improve circulation, and enhance recovery.</p>
         </div>
         <div class="service-card">
-          <i class="fas fa-female"></i>
-          <h4>Pelvic Floor</h4>
-          <p>Specialized care for pelvic health concerns.</p>
+          <i class="fas fa-tape"></i>
+          <h4>Kinesio Taping</h4>
+          <p>Support and stability for muscles and joints without restricting range of motion — plus McConnell taping for patellofemoral pain.</p>
         </div>
         <div class="service-card">
-          <i class="fas fa-head-side-virus"></i>
-          <h4>Vertigo &amp; Balance</h4>
-          <p>Vestibular therapy to reduce dizziness and improve stability.</p>
+          <i class="fas fa-dumbbell"></i>
+          <h4>Strength &amp; Neuromuscular Training</h4>
+          <p>Functional Movement Screen, blood-flow restriction training, TRX suspension, and sport-specific return-to-play programs.</p>
         </div>
         <div class="service-card">
-          <i class="fas fa-brain"></i>
-          <h4>Parkinson's Disease</h4>
-          <p>LSVT BIG-certified therapy for movement and quality of life.</p>
+          <i class="fas fa-baby"></i>
+          <h4>Women's Health &amp; Vestibular Rehab</h4>
+          <p>Pelvic floor therapy, prenatal/postpartum care, and vestibular rehabilitation for dizziness and balance disorders.</p>
         </div>
       </div>
     </div>
@@ -977,9 +1295,9 @@
           <div class="day">Friday</div>
           <div class="time">7:00 – 5:30</div>
         </div>
-        <div class="hour-item" style="background: var(--primary); color: var(--white);">
-          <div class="day" style="color: var(--white);">Sat – Sun</div>
-          <div class="time" style="color: rgba(255,255,255,0.8);">Closed</div>
+        <div class="hour-item">
+          <div class="day">Sat – Sun</div>
+          <div class="time">Closed</div>
         </div>
       </div>
     </div>
@@ -1049,7 +1367,7 @@
     </div>
   </section>
 
-  <!-- ===== CTA PHOTO BACKGROUND ===== -->
+  <!-- ===== CTA ===== -->
   <section class="cta-section" id="contact">
     <div class="container">
       <h2>Your journey to better movement starts here</h2>
@@ -1078,6 +1396,7 @@
           <h5>Quick Links</h5>
           <ul>
             <li><a href="#about">About</a></li>
+            <li><a href="#conditions">Conditions</a></li>
             <li><a href="#services">Services</a></li>
             <li><a href="#testimonials">Testimonials</a></li>
             <li><a href="#hours">Hours</a></li>
@@ -1100,17 +1419,30 @@
     </div>
   </footer>
 
-  <!-- ===== HAMBURGER TOGGLE ===== -->
+  <!-- ===== SCRIPTS ===== -->
   <script>
     const hamburger = document.getElementById('hamburger');
     const nav = document.getElementById('nav');
     hamburger.addEventListener('click', () => {
       nav.classList.toggle('open');
     });
-    nav.querySelectorAll('a').forEach(link => {
+    nav.querySelectorAll('a:not(.dropdown-menu a)').forEach(link => {
       link.addEventListener('click', () => {
         nav.classList.remove('open');
       });
+    });
+
+    const dropdown = document.getElementById('conditionsDropdown');
+    if (window.innerWidth <= 992) {
+      dropdown.addEventListener('click', function(e) {
+        e.preventDefault();
+        this.classList.toggle('open');
+      });
+    }
+    window.addEventListener('resize', function() {
+      if (window.innerWidth > 992) {
+        dropdown.classList.remove('open');
+      }
     });
   </script>
 </body>
